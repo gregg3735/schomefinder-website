@@ -47,7 +47,7 @@ HEADER = HEADER.replace('<a class="btn" href="/#contact">Contact Gregg</a>', '<a
 HEADER = re.sub(r'(<a href="/#faq">)[^<]*(</a>)', r'\1Q&amp;A\2', HEADER, count=1)
 HEADER = HEADER.replace('<div class="links">', '<div class="links" id="navLinks">')
 FOOTER = between('<footer class="band">', "</footer>", inclusive=True).replace('<span id="yr"></span>', str(datetime.date.today().year))
-FOOTER = FOOTER.replace('<p>Listing information is deemed reliable but not guaranteed.</p>', '<p><a href="/things-to-do" style="color:#fff">Things to do</a> · <a href="/where-to-eat" style="color:#fff">Where to eat</a> · <a href="/mortgage-calculator" style="color:#fff">Mortgage calculator</a> · <a href="/weather" style="color:#fff">Weather &amp; lake level</a> · <a href="/blog" style="color:#fff">Blog</a></p><p>Listing information is deemed reliable but not guaranteed.</p>')
+FOOTER = FOOTER.replace('<p>Listing information is deemed reliable but not guaranteed.</p>', '<p><a href="/things-to-do" style="color:#fff">Things to do</a> · <a href="/where-to-eat" style="color:#fff">Where to eat</a> · <a href="/mortgage-calculator" style="color:#fff">Mortgage calculator</a> · <a href="/lender" style="color:#fff">Speak with a lender</a> · <a href="/weather" style="color:#fff">Weather &amp; lake level</a> · <a href="/blog" style="color:#fff">Blog</a></p><p>Listing information is deemed reliable but not guaranteed.</p>')
 
 SHARED_JS = """
 {const m=document.getElementById("menuBtn"),n=document.querySelector(".nav");if(m)m.addEventListener("click",()=>{const o=n.classList.toggle("open");m.setAttribute("aria-expanded",o)});
@@ -336,12 +336,66 @@ body = f"""{CALC_CSS}<main>
 <small id="pmiNote">With less than 20% down, most conventional loans add mortgage insurance. It's estimated here at 0.5% of the loan per year.</small>
 <small style="margin-top:10px">This is an estimate for planning only, not a loan offer. Talk with a lender for exact numbers.</small>
 <a class="btn" href="/?ask=Mortgage%20and%20budget#contact" style="width:100%;margin-top:18px;background:var(--gold);color:var(--navy);border-color:var(--gold)">Talk with Gregg about your budget</a>
-<a class="btn ghost" href="/#listings" style="width:100%;margin-top:10px;color:#fff">Browse homes for sale</a></div>
+<a class="btn ghost" href="/lender" style="width:100%;margin-top:10px;color:#fff">Want to speak with a lender?</a></div>
 </div></div></section>
 </main>"""
 urls.append(page("mortgage-calculator", "Mortgage Calculator with SC Taxes & Insurance | Gregg Johnson Real Estate",
     "Estimate your monthly payment on a Columbia, Lexington, Irmo, Chapin or Lake Murray home, including South Carolina property taxes, insurance, HOA and PMI.",
     body, script=CALC_JS))
+
+# ---------- lender ----------
+KK = {"name":"Kevin Kuper","title":"VP of Mortgage Lending","co":"OriginPoint","nmls":"756797","email":"Kevin.Kuper@originpoint.com",
+      "mobile":"(803) 361-8249","office":"(803) 704-7082","addr":"111 E Main St, Suite C, Lexington, SC 29072",
+      "profile":"https://www.originpoint.com/loan-officers/kevin-kuper-756797",
+      "buy":"https://apply.originpoint.com/?loan-purpose=purchase&emp-id=1001818",
+      "refi":"https://apply.originpoint.com/?loan-purpose=refinance&emp-id=1001818"}
+LCSS = """<style>.lend{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start;margin-top:26px}
+.lcard{background:var(--navy);color:#fff;padding:clamp(22px,3vw,34px)}.lcard h2{color:#fff;margin:14px 0 2px}.lcard p{margin:4px 0;color:#d7dcea}.lcard a.t{color:#fff}
+.kmono{width:72px;height:72px;border:2px solid var(--gold);display:grid;place-items:center;font:500 28px "Bodoni Moda",Georgia,serif;color:var(--gold)}
+.ltypes{columns:2;gap:24px;padding-left:18px}.ltypes li{margin:6px 0;break-inside:avoid}
+.lsteps{counter-reset:s;list-style:none;padding:0}.lsteps li{counter-increment:s;padding:10px 0 10px 46px;position:relative;border-bottom:1px solid var(--line)}
+.lsteps li:before{content:counter(s);position:absolute;left:0;top:10px;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:600}
+@media(max-width:800px){.lend{grid-template-columns:minmax(0,1fr)}.lcard{order:-1}.ltypes{columns:1}}</style>"""
+tel = lambda p: "tel:+1" + re.sub(r"\D", "", p)
+body = f"""{LCSS}<main>
+<section class="band"><div class="wrap">
+<span class="rule"></span><h1>Want to speak with a lender?</h1>
+<p class="lede">Getting pre-approved before you shop shows sellers you're serious and tells you exactly what you can afford. When my clients ask who to call, I point them to a local lender I trust: Kevin Kuper with OriginPoint.</p>
+<div class="lend">
+<div>
+<h2>Why talk to a lender first</h2>
+<ol class="lsteps">
+<li><b>Know your real budget.</b> A pre-approval looks at your income, credit and savings, so you're not guessing.</li>
+<li><b>Make stronger offers.</b> In a competitive situation, sellers usually favor buyers who are already pre-approved.</li>
+<li><b>Find the right loan.</b> A lender can compare options side by side, including programs with low down payments.</li>
+<li><b>Close on time.</b> Starting early gives you time to sort out paperwork before you're under contract.</li>
+</ol>
+<h3 style="margin-top:28px">Loan programs available through OriginPoint</h3>
+<ul class="ltypes"><li>Conventional loans</li><li>FHA loans</li><li>VA loans for veterans</li><li>USDA loans</li><li>Jumbo loans for higher-priced homes</li><li>Bank statement loans for the self-employed</li><li>Down payment assistance guidance</li><li>Refinancing</li></ul>
+<p class="note">Program availability and approval depend on your situation. Ask Kevin which options fit you.</p>
+<p style="margin-top:20px"><a href="/mortgage-calculator">Try the mortgage calculator first →</a></p>
+</div>
+<aside class="lcard">
+<div class="kmono" aria-hidden="true">KK</div>
+<h2>{KK['name']}</h2>
+<p>{KK['title']}, {KK['co']}</p>
+<p>NMLS #{KK['nmls']}</p>
+<p style="margin-top:14px">Mobile: <a class="t" href="{tel(KK['mobile'])}">{KK['mobile']}</a><br>Office: <a class="t" href="{tel(KK['office'])}">{KK['office']}</a><br><a class="t" href="mailto:{KK['email']}">{KK['email']}</a></p>
+<p style="margin-top:10px">{KK['addr']}</p>
+<a class="btn" href="{KK['buy']}" target="_blank" rel="noopener" style="width:100%;margin-top:20px;background:var(--gold);color:var(--navy);border-color:var(--gold)">Start your pre-approval</a>
+<a class="btn ghost" href="{tel(KK['mobile'])}" style="width:100%;margin-top:10px;color:#fff">Call Kevin</a>
+<a class="btn ghost" href="{KK['refi']}" target="_blank" rel="noopener" style="width:100%;margin-top:10px;color:#fff">Refinance</a>
+<p style="margin-top:14px;font-size:14px"><a class="t" href="{KK['profile']}" target="_blank" rel="noopener">View Kevin's OriginPoint profile →</a></p>
+</aside>
+</div>
+<p class="note" style="margin-top:30px">You're always free to choose any lender you like. Loan applications, approvals, rates and terms are provided by OriginPoint, not by Gregg Johnson or Coldwell Banker Realty. Not a commitment to lend.</p>
+</div></section>
+<section class="band contact"><div class="wrap"><h2>Pre-approved? Let's go see some homes.</h2><p class="lede">Send me your wish list and I'll start lining up showings.</p><div class="row" style="margin-top:18px"><a class="btn" href="/#listings" style="background:var(--gold);color:var(--navy);border-color:var(--gold)">Browse homes</a><a class="btn ghost" href="/#contact" style="color:#fff">Contact Gregg</a></div></div></section>
+</main>"""
+ld = {"@context":"https://schema.org","@type":"WebPage","name":"Speak with a lender: Kevin Kuper, OriginPoint","about":{"@type":"Person","name":KK["name"],"jobTitle":KK["title"],"worksFor":{"@type":"Organization","name":KK["co"]},"telephone":"+1-803-361-8249","email":KK["email"],"url":KK["profile"]}}
+urls.append(page("lender", "Get Pre-Approved | Speak with a Lender in Columbia SC | Gregg Johnson",
+    "Want to speak with a lender? Get pre-approved with Kevin Kuper, VP of Mortgage Lending at OriginPoint in Lexington, SC (NMLS #756797).",
+    body, ld=ld))
 
 # ---------- where to eat ----------
 DN = json.load(open(os.path.join(here, "dining.json"), encoding="utf-8"))
