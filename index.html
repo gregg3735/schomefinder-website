@@ -14,7 +14,7 @@
    COLOUR white ground, brand navy #14234a, gold #c4a052, lake blue #2f6fb5 for small details
    TYPE Bodoni Moda (matches the logo's serif) + Jost
    LAYOUT header photo full width; intro and home finder in one band below; phone: photo cropped on the logo, then intro */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1530);--ink:light-dark(#141a2b,#eef0f5);--mute:light-dark(#566078,#a8b0c4);--panel:light-dark(#f2f4f8,#152043);--line:light-dark(#d9dde6,#26335c);--navy:#14234a;--gold:#c4a052;--goldInk:light-dark(#8a6a22,#d9b96a);--btn:light-dark(#14234a,#c4a052);--btnInk:light-dark(#ffffff,#0d1530)}
+:root{color-scheme:light dark;--bg:light-dark(#f6f2ea,#0d1530);--ink:light-dark(#141a2b,#eef0f5);--mute:light-dark(#566078,#a8b0c4);--panel:light-dark(#ebe4d7,#152043);--line:light-dark(#d8cfbf,#26335c);--navy:#14234a;--gold:#c4a052;--goldInk:light-dark(#8a6a22,#d9b96a);--btn:light-dark(#14234a,#c4a052);--btnInk:light-dark(#ffffff,#0d1530)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px;scroll-behavior:smooth}
@@ -54,7 +54,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .dd-menu a:hover,.dd-menu a:focus{background:var(--panel);color:var(--goldInk)}
 .dd-menu .all{border-top:1px solid var(--line);margin-top:6px;padding-top:12px;font-weight:500}
 /* cover */
-.cover{display:block;width:100%;aspect-ratio:2048/762;object-fit:cover;background:#2f6fb5}
+.cover{display:block;width:100%;height:auto;aspect-ratio:2048/762;object-fit:cover;background:#2f6fb5}
 .intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
 .finder{background:var(--panel);border:1px solid var(--line);padding:clamp(20px,3vw,30px)}
 .finder h3{margin-bottom:14px}
@@ -62,7 +62,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .sample{font-size:13px;color:var(--mute);margin-top:12px}
 /* forms */
 label{display:block;font-size:14.5px;font-weight:500;margin-bottom:6px}
-input,select,textarea{width:100%;min-height:46px;padding:10px 12px;font:16px Jost,sans-serif;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:2px}
+input,select,textarea{width:100%;min-height:46px;padding:10px 12px;font:16px Jost,sans-serif;color:var(--ink);background:light-dark(#fffdf9,#0d1530);border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:2px}
 textarea{min-height:110px;resize:vertical}
 .err{color:light-dark(#a3122a,#ff8fa1);font-size:14px;min-height:1.2em;margin-top:4px}
 .done{display:none;padding:16px;border:1px solid var(--gold);margin-top:16px}
