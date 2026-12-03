@@ -70,6 +70,9 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .finder h3{margin-bottom:14px}
 .fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .sample{font-size:13px;color:var(--mute);margin-top:12px}
+.stats{display:flex;flex-wrap:wrap;gap:clamp(18px,4vw,44px);margin:30px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+.stats dt{font:500 clamp(30px,4vw,40px)/1 "Bodoni Moda",Georgia,serif;color:var(--navy)}
+.stats dd{margin:6px 0 0;font-size:14px;color:var(--mute);letter-spacing:.04em;text-transform:uppercase}
 /* forms */
 label{display:block;font-size:14.5px;font-weight:500;margin-bottom:6px}
 input,select,textarea{width:100%;min-height:46px;padding:10px 12px;font:16px Jost,sans-serif;color:var(--ink);background:light-dark(#fffdf9,#0d1530);border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:2px}
@@ -234,6 +237,7 @@ dialog::backdrop{background:rgba(8,14,34,.65)}
       <h1>Helping you buy and sell across Columbia and Lake Murray</h1>
       <p class="lede">From lake homes in Chapin to historic streets downtown, I guide buyers and sellers through every step of a Midlands move, with honest advice and steady communication from first showing to closing day.</p>
       <div class="row" style="margin-top:24px"><a class="btn" href="#listings">View listings</a><a class="btn ghost" href="#valuation">What's my home worth?</a></div>
+      <dl class="stats"><div><dt>23+</dt><dd>Years of experience</dd></div><div><dt>$100M+</dt><dd>Career sales</dd></div><div><dt>Irmo</dt><dd>Born &amp; raised</dd></div></dl>
     </div>
     <form class="finder" id="finder">
       <h3>Search homes for sale</h3>
@@ -318,7 +322,7 @@ dialog::backdrop{background:rgba(8,14,34,.65)}
     <div>
       <span class="rule"></span>
       <h2>About Gregg</h2>
-      <p class="lede">With over 20 years of experience and over $100 million in career sales, I bring unmatched expertise and dedication to every real estate transaction. Born and raised in Irmo, South Carolina, I have an intimate understanding of the local market and a deep appreciation for the community I’m proud to call home.</p>
+      <p class="lede">With more than 23 years of experience and over $100 million in career sales, I bring unmatched expertise and dedication to every real estate transaction. Born and raised in Irmo, South Carolina, I have an intimate understanding of the local market and a deep appreciation for the community I’m proud to call home.</p>
       <p>Whether helping families find their dream home or assisting clients in navigating complex real estate decisions, I am driven by a passion for serving others. My approach is built on trust, personalized service, and a commitment to making the buying or selling process smooth and successful.</p>
       <p>When I’m not working with clients, you’ll find me enjoying quality time with my family and boating on beautiful Lake Murray. I believe in building lasting relationships, and I’m grateful for the friendships that have grown out of my work in real estate.</p>
       <p>If you’re looking for a knowledgeable, hardworking agent who truly cares, I’d love the opportunity to help you with your next move.</p>
