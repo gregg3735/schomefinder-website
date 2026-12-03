@@ -38,7 +38,7 @@ CSS = between("<style>", "</style>") + """
 """
 HEADER = between("<header>", "</header>", inclusive=True)
 HEADER = HEADER.replace('href="#top"', 'href="/"')
-HEADER = re.sub(r'href="#(listings|areas|valuation|faq|about|contact)"', r'href="/#\1"', HEADER)
+HEADER = re.sub(r'href="#(listings|areas|valuation|faq|about|contact)"', r'href="/#\1"', HEADER).replace('href="/#about"', 'href="/gregg-johnson"')
 HEADER = HEADER.replace('href="#blog"', 'href="/blog"')
 HEADER = HEADER.replace('<a href="/blog">Blog</a>', '<a href="/things-to-do">Things to do</a><a href="/where-to-eat">Where to eat</a><a href="/blog">Blog</a>')
 dd = "".join(f'<a role="menuitem" href="/{a["id"]}">{e(a["n"])}</a>' for a in AREAS) + '<a role="menuitem" class="all" href="/#areas">All areas</a>'
@@ -47,7 +47,7 @@ HEADER = HEADER.replace('<a class="btn" href="/#contact">Contact Gregg</a>', '<a
 HEADER = re.sub(r'(<a href="/#faq">)[^<]*(</a>)', r'\1Q&amp;A\2', HEADER, count=1)
 HEADER = HEADER.replace('<div class="links">', '<div class="links" id="navLinks">')
 FOOTER = between('<footer class="band">', "</footer>", inclusive=True).replace('<span id="yr"></span>', str(datetime.date.today().year))
-FOOTER = FOOTER.replace('<p>Listing information is deemed reliable but not guaranteed.</p>', '<p><a href="/things-to-do" style="color:#fff">Things to do</a> · <a href="/where-to-eat" style="color:#fff">Where to eat</a> · <a href="/mortgage-calculator" style="color:#fff">Mortgage calculator</a> · <a href="/lender" style="color:#fff">Speak with a lender</a> · <a href="/weather" style="color:#fff">Weather &amp; lake level</a> · <a href="/blog" style="color:#fff">Blog</a></p><p>Listing information is deemed reliable but not guaranteed.</p>')
+FOOTER = FOOTER.replace('<p>Listing information is deemed reliable but not guaranteed.</p>', '<p><a href="/gregg-johnson" style="color:#fff">About Gregg Johnson</a> · <a href="/things-to-do" style="color:#fff">Things to do</a> · <a href="/where-to-eat" style="color:#fff">Where to eat</a> · <a href="/mortgage-calculator" style="color:#fff">Mortgage calculator</a> · <a href="/lender" style="color:#fff">Speak with a lender</a> · <a href="/weather" style="color:#fff">Weather &amp; lake level</a> · <a href="/blog" style="color:#fff">Blog</a></p><p>Listing information is deemed reliable but not guaranteed.</p>')
 
 SHARED_JS = """
 {const m=document.getElementById("menuBtn"),n=document.querySelector(".nav");if(m)m.addEventListener("click",()=>{const o=n.classList.toggle("open");m.setAttribute("aria-expanded",o)});
@@ -136,7 +136,17 @@ agent_ld = {"@context": "https://schema.org", "@type": "RealEstateAgent", "name"
     "address": {"@type": "PostalAddress", "streetAddress": "7464 Woodrow St", "addressLocality": "Irmo", "addressRegion": "SC", "postalCode": "29063", "addressCountry": "US"},
     "areaServed": [a["n"] + ", SC" for a in AREAS], "founder": {"@type": "Person", "name": "Gregg Johnson"},
     "description": "Gregg Johnson, REALTOR® with Coldwell Banker Realty, helps buyers and sellers across Columbia, Lexington, Irmo, Chapin and Lake Murray, SC."}
-urls.append(page("", "Gregg Johnson Real Estate | Columbia, Lexington & Lake Murray Homes",
+SAMEAS = ["https://www.coldwellbankerhomes.com/sc/irmo/agent/gregg-johnson/aid_156986/",
+          "https://www.coldwellbanker.com/sc/irmo/agents/gregg-johnson/aid-P00200000FSjwW0qx1X6Nfbtf97W4edQpuIJNPlI"]
+PERSON = {"@type": "Person", "@id": SITE + "/gregg-johnson#person", "name": "Gregg Johnson", "jobTitle": "REALTOR®",
+          "image": SITE + "/headshot.jpg", "url": SITE + "/gregg-johnson", "telephone": "+1-803-730-6633", "email": "gregg.johnson@cbrealty.com",
+          "worksFor": {"@type": "RealEstateAgent", "name": "Coldwell Banker Realty, Irmo & Lake Murray office"},
+          "homeLocation": {"@type": "Place", "name": "Irmo, South Carolina"}, "sameAs": SAMEAS}
+agent_ld = {"@context": "https://schema.org", "@graph": [
+    {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "Gregg Johnson Real Estate", "alternateName": ["Gregg Johnson, REALTOR®", "SC Home Finder"]},
+    dict({k: v for k, v in agent_ld.items() if k != "@context"}, **{"@id": SITE + "/#agent", "employee": {"@id": SITE + "/gregg-johnson#person"}, "sameAs": SAMEAS}),
+    PERSON]}
+urls.append(page("", "Gregg Johnson, REALTOR® | Irmo, Lake Murray & Columbia SC Real Estate",
     "Gregg Johnson, REALTOR® with Coldwell Banker Realty, helps you buy and sell homes in Columbia, Lexington, Irmo, Chapin and on Lake Murray, SC. Call (803) 730-6633.",
     home, script=HOME_JS, ld=agent_ld))
 
@@ -342,6 +352,25 @@ body = f"""{CALC_CSS}<main>
 urls.append(page("mortgage-calculator", "Mortgage Calculator with SC Taxes & Insurance | Gregg Johnson Real Estate",
     "Estimate your monthly payment on a Columbia, Lexington, Irmo, Chapin or Lake Murray home, including South Carolina property taxes, insurance, HOA and PMI.",
     body, script=CALC_JS))
+
+# ---------- about Gregg ----------
+abt = between('<section class="band" id="about">', '</section>', inclusive=True)
+abt = abt.replace('id="about"', '').replace('<h2>About Gregg Johnson</h2>', '<h1>Gregg Johnson, REALTOR®</h1><p style="color:var(--goldInk);font-weight:500;margin-top:-6px">Coldwell Banker Realty · Irmo &amp; Lake Murray office · SC license #42199</p>')
+abt = abt.replace('src="headshot.jpg"', 'src="/headshot.jpg"').replace('href="#contact"', 'href="/#contact"')
+abt = re.sub(r'<div class="quote">.*?</div>', '', abt, flags=re.S).replace('<a class="btn ghost" href="/gregg-johnson">More about Gregg</a>', '')
+body = f"""{EXTRA_CSS}<main>{abt}
+<section class="band faq"><div class="wrap">
+<h2>Work with Gregg</h2>
+<div class="favs">
+<div class="fav"><h3>Buying a home</h3><p>Local advice on neighborhoods, schools and value, from first showing to closing day.</p><a href="/#areas">Explore areas →</a></div>
+<div class="fav"><h3>Selling a home</h3><p>Pricing, preparation and marketing that get your home seen and sold.</p><a href="/#valuation">What's my home worth? →</a></div>
+<div class="fav"><h3>Lake Murray homes</h3><p>Docks, water depth and shoreline rules, from someone who boats here.</p><a href="/lake-murray">Lake Murray guide →</a></div>
+<div class="fav"><h3>Contact Gregg</h3><p>Mobile <a href="tel:+18037306633">(803) 730-6633</a><br>Office <a href="tel:+18037322200">(803) 732-2200</a><br><a href="mailto:gregg.johnson@cbrealty.com">gregg.johnson@cbrealty.com</a><br>7464 Woodrow St, Irmo, SC 29063</p><a href="https://www.coldwellbankerhomes.com/sc/irmo/agent/gregg-johnson/aid_156986/" target="_blank" rel="noopener">My Coldwell Banker profile →</a></div>
+</div></div></section>
+</main>"""
+urls.append(page("gregg-johnson", "About Gregg Johnson, REALTOR® in Irmo, SC | Coldwell Banker Realty",
+    "Gregg Johnson is a REALTOR® with Coldwell Banker Realty in Irmo, SC: born and raised in Irmo, 23+ years of experience and over $100 million in career sales.",
+    body, image="/headshot.jpg", ld={"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": PERSON}))
 
 # ---------- lender ----------
 KK = {"name":"Kevin Kuper","title":"VP of Mortgage Lending","co":"OriginPoint","nmls":"756797","email":"Kevin.Kuper@originpoint.com",
