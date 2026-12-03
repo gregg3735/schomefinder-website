@@ -206,6 +206,9 @@ dialog::backdrop{background:rgba(8,14,34,.65)}
 @media(max-width:760px){.links{display:none}.cover{aspect-ratio:auto;height:230px;object-position:72% 50%}.dlg{grid-template-columns:minmax(0,1fr)}.dlg .thumb{min-height:220px}.fields,.fgrid{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.thumb svg{transition:none}}
 
+.callbar{display:none}
+@media(max-width:760px){.callbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--navy);border-top:2px solid var(--gold);padding-bottom:env(safe-area-inset-bottom)}.callbar a{color:#fff;text-decoration:none;text-align:center;padding:13px 4px;font:600 15px Jost,sans-serif}.callbar a+a{border-left:1px solid rgba(255,255,255,.18)}body{padding-bottom:52px}}
+
 .menu-btn{display:none;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:inherit;font:500 15px Jost,sans-serif;border-radius:2px;cursor:pointer}
 @media(max-width:760px){.menu-btn{display:inline-flex;align-items:center}.nav .btn{display:none}.nav.open .links{display:flex;flex-direction:column;gap:0;width:100%;order:3;border-top:1px solid var(--line);padding-top:6px}.nav.open .links>a,.nav.open .dd-btn{padding:12px 0}.nav.open .dd{display:block}.nav.open .dd-menu{display:block;position:static;box-shadow:none;border:0;padding:0 0 6px 12px;min-width:0}.nav.open .dd-menu a{padding:8px 0}}
 </style>
@@ -240,6 +243,7 @@ dialog::backdrop{background:rgba(8,14,34,.65)}
     <div><p>Listing information is deemed reliable but not guaranteed.</p><p>© 2026 Gregg Johnson. All rights reserved.</p></div>
   </div>
 </footer>
+<nav class="callbar" aria-label="Contact Gregg"><a href="tel:+18037306633">Call</a><a href="sms:+18037306633">Text</a><a href="mailto:gregg.johnson@cbrealty.com">Email</a></nav>
 <script>
 {const m=document.getElementById("menuBtn"),n=document.querySelector(".nav");if(m)m.addEventListener("click",()=>{const o=n.classList.toggle("open");m.setAttribute("aria-expanded",o)});
 const d=document.querySelector(".dd-btn");if(d)d.addEventListener("click",ev=>{if(matchMedia("(hover: none)").matches&&!n.classList.contains("open")){const p=d.parentElement;if(!p.classList.contains("open")){ev.preventDefault();p.classList.add("open")}}});}

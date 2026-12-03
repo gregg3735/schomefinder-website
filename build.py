@@ -30,6 +30,9 @@ def between(a, b, s=src, inclusive=False):
     return s[i:j] if inclusive else s[i + len(a):j - len(b)]
 
 CSS = between("<style>", "</style>") + """
+.callbar{display:none}
+@media(max-width:760px){.callbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--navy);border-top:2px solid var(--gold);padding-bottom:env(safe-area-inset-bottom)}.callbar a{color:#fff;text-decoration:none;text-align:center;padding:13px 4px;font:600 15px Jost,sans-serif}.callbar a+a{border-left:1px solid rgba(255,255,255,.18)}body{padding-bottom:52px}}
+
 .menu-btn{display:none;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:inherit;font:500 15px Jost,sans-serif;border-radius:2px;cursor:pointer}
 @media(max-width:760px){.menu-btn{display:inline-flex;align-items:center}.nav .btn{display:none}.nav.open .links{display:flex;flex-direction:column;gap:0;width:100%;order:3;border-top:1px solid var(--line);padding-top:6px}.nav.open .links>a,.nav.open .dd-btn{padding:12px 0}.nav.open .dd{display:block}.nav.open .dd-menu{display:block;position:static;box-shadow:none;border:0;padding:0 0 6px 12px;min-width:0}.nav.open .dd-menu a{padding:8px 0}}
 """
@@ -77,6 +80,7 @@ def page(path, title, desc, body, image="/header.jpg", script="", ld=None):
 {HEADER}
 {body}
 {FOOTER}
+<nav class="callbar" aria-label="Contact Gregg"><a href="tel:+18037306633">Call</a><a href="sms:+18037306633">Text</a><a href="mailto:gregg.johnson@cbrealty.com">Email</a></nav>
 <script>{SHARED_JS}{script}</script>
 </body>
 </html>
@@ -118,7 +122,10 @@ const q=new URLSearchParams(location.search).get("ask");if(q){$("c-topic").value
 function wire(id,doneId,what){const f=$(id),d=$(doneId);f.addEventListener("submit",ev=>{ev.preventDefault();let ok=true;
 for(const i of f.querySelectorAll("[required]")){const er=i.parentElement.querySelector(".err"),v=i.value.trim();let m="";if(!v)m="Please fill this in.";else if(i.type==="email"&&!/^\\S+@\\S+\\.\\S+$/.test(v))m="Please enter a valid email.";if(er)er.textContent=m;if(m&&ok){i.focus();ok=false}}
 if(!ok)return;const n=f.querySelector("[autocomplete=name]").value.trim().split(" ")[0];
-d.textContent="Thank you, "+n+". Your "+what+" is ready. For now, please call or text (803) 730-6633 or email gregg.johnson@cbrealty.com.";d.classList.add("on")})}
+const lines=[...f.querySelectorAll("input,select,textarea")].filter(i=>i.value.trim()).map(i=>{const l=f.querySelector('label[for="'+i.id+'"]');return (l?l.textContent:i.id)+": "+i.value.trim()});
+const subj=(what==="message"?"Website inquiry from ":"Home valuation request from ")+f.querySelector("[autocomplete=name]").value.trim();
+location.href="mailto:gregg.johnson@cbrealty.com?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(lines.join("\\n")+"\\n\\nSent from schomefinder.com");
+d.textContent="Thank you, "+n+". Your email app should open with your "+what+" ready to send. If it doesn't, call or text Gregg at (803) 730-6633 or email gregg.johnson@cbrealty.com.";d.classList.add("on")})}
 wire("valForm","valDone","valuation request");wire("cForm","cDone","message");
 """ % CBH
 agent_ld = {"@context": "https://schema.org", "@type": "RealEstateAgent", "name": NAME, "url": SITE + "/",
