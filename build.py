@@ -40,11 +40,13 @@ HEADER = between("<header>", "</header>", inclusive=True)
 HEADER = HEADER.replace('href="#top"', 'href="/"')
 HEADER = re.sub(r'href="#(listings|areas|valuation|faq|about|contact)"', r'href="/#\1"', HEADER)
 HEADER = HEADER.replace('href="#blog"', 'href="/blog"')
+HEADER = HEADER.replace('<a href="/blog">Blog</a>', '<a href="/things-to-do">Things to do</a><a href="/blog">Blog</a>')
 dd = "".join(f'<a role="menuitem" href="/{a["id"]}">{e(a["n"])}</a>' for a in AREAS) + '<a role="menuitem" class="all" href="/#areas">All areas</a>'
 HEADER = HEADER.replace('<div class="dd-menu" id="ddmenu" role="menu"></div>', f'<div class="dd-menu" id="ddmenu" role="menu">{dd}</div>')
 HEADER = HEADER.replace('<a class="btn" href="/#contact">Contact Gregg</a>', '<a class="btn" href="/#contact">Contact Gregg</a><button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">☰ Menu</button>')
 HEADER = HEADER.replace('<div class="links">', '<div class="links" id="navLinks">')
 FOOTER = between('<footer class="band">', "</footer>", inclusive=True).replace('<span id="yr"></span>', str(datetime.date.today().year))
+FOOTER = FOOTER.replace('<p>Listing information is deemed reliable but not guaranteed.</p>', '<p><a href="/things-to-do" style="color:#fff">Things to do</a> · <a href="/weather" style="color:#fff">Weather &amp; lake level</a> · <a href="/blog" style="color:#fff">Blog</a></p><p>Listing information is deemed reliable but not guaranteed.</p>')
 
 SHARED_JS = """
 {const m=document.getElementById("menuBtn"),n=document.querySelector(".nav");if(m)m.addEventListener("click",()=>{const o=n.classList.toggle("open");m.setAttribute("aria-expanded",o)});
@@ -180,6 +182,102 @@ for p in posts:
     ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "datePublished": p["date"], "description": p["summary"],
           "author": {"@type": "Person", "name": "Gregg Johnson"}, "publisher": {"@type": "Organization", "name": NAME}, "mainEntityOfPage": f"{SITE}/blog-{p['slug']}"}
     urls.append(page("blog-" + p["slug"], f"{p['title']} | Gregg Johnson Real Estate", p["summary"], body, ld=ld))
+
+# ---------- things to do ----------
+EV = json.load(open(os.path.join(here, "events.json"), encoding="utf-8"))
+today_s = datetime.date.today().isoformat()
+evs = sorted([x for x in EV["events"] if x.get("end", x["start"]) >= today_s], key=lambda x: (x["start"] if x["start"] >= today_s else today_s, x["start"]))
+def evcard(x):
+    return f'<li class="ev" data-end="{e(x.get("end", x["start"]))}"><div class="ev-when">{e(x["when"])}</div><div><h3>{e(x["title"])}</h3><p class="ev-where">{e(x["where"])}</p><p>{e(x["desc"])}</p>{f"""<a href="{e(x["url"])}" target="_blank" rel="noopener">Details</a>""" if x.get("url") else ""}</div></li>'
+fav = "".join(f'<div class="fav"><h3>{e(f["t"])}</h3><small>{e(f["a"])}</small><p>{e(f["d"])}</p>{f"""<a href="{e(f["u"])}" target="_blank" rel="noopener">Visit website</a>""" if f.get("u") else ""}</div>' for f in EV["favorites"])
+upd = datetime.date.fromisoformat(EV["updated"]).strftime("%B %-d, %Y")
+EXTRA_CSS = """<style>
+.evlist{list-style:none;padding:0;margin:26px 0 0;border-top:1px solid var(--line)}
+.ev{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:22px;padding:20px 0;border-bottom:1px solid var(--line)}
+.ev-when{font:500 18px/1.3 "Bodoni Moda",Georgia,serif;color:var(--goldInk)}
+.ev h3{margin-bottom:4px}.ev p{margin:4px 0}.ev-where{color:var(--mute);font-size:15px}
+.ev a{font-weight:500;font-size:15px}
+.favs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px;margin-top:26px}
+.fav{background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--gold);padding:20px}
+.fav small{color:var(--goldInk);font-weight:500}.fav p{margin:8px 0;font-size:15.5px}.fav a{font-size:15px;font-weight:500}
+.wx-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:14px}
+.wx-day{background:var(--panel);border:1px solid var(--line);padding:12px;text-align:center}
+.wx-day b{display:block;font-size:14px}.wx-day span{display:block;font:500 22px "Bodoni Moda",Georgia,serif;margin:4px 0}.wx-day small{color:var(--mute);font-size:13px;line-height:1.3;display:block}
+.wx-now{display:flex;gap:22px;align-items:baseline;flex-wrap:wrap}.wx-now .t{font:500 64px/1 "Bodoni Moda",Georgia,serif}
+.wx-alert{background:light-dark(#fdecea,#3a1418);border-left:4px solid #b3261e;padding:14px 16px;margin:14px 0}
+.lake{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start}
+@media(max-width:700px){.ev{grid-template-columns:minmax(0,1fr);gap:4px}.lake{grid-template-columns:minmax(0,1fr)}}
+</style>"""
+WX_JS = r"""
+async function nws(lat,lon,days){const p=await (await fetch("https://api.weather.gov/points/"+lat+","+lon,{headers:{Accept:"application/geo+json"}})).json();
+const f=await (await fetch(p.properties.forecast)).json();return f.properties.periods.filter(x=>x.isDaytime).slice(0,days)}
+function strip(el,ps){el.innerHTML=ps.map(x=>{const b=document.createElement("div");b.className="wx-day";const n=document.createElement("b");n.textContent=x.name;const t=document.createElement("span");t.textContent=x.temperature+"°";const s=document.createElement("small");s.textContent=x.shortForecast;b.append(n,t,s);return b.outerHTML}).join("")}
+"""
+TTD_JS = WX_JS + r"""
+const td=new Date();const iso=td.getFullYear()+"-"+String(td.getMonth()+1).padStart(2,"0")+"-"+String(td.getDate()).padStart(2,"0");
+document.querySelectorAll(".ev").forEach(li=>{if(li.dataset.end<iso)li.remove()});
+nws(34.0007,-81.0348,5).then(ps=>strip(document.getElementById("wxStrip"),ps)).catch(()=>{document.getElementById("wxStrip").innerHTML='<p>See the forecast at <a href="https://forecast.weather.gov/MapClick.php?lat=34.0007&lon=-81.0348" target="_blank" rel="noopener">weather.gov</a>.</p>'});
+"""
+evhtml = "".join(evcard(x) for x in evs) or '<li class="ev"><div></div><div><p>New events are added every week. Check back soon.</p></div></li>'
+body = f"""{EXTRA_CSS}<main>
+<section class="band"><div class="wrap">
+<span class="rule"></span><h1>Things to do in Columbia and the Midlands</h1>
+<p class="lede">Upcoming events, local favorites and the weather, from someone who lives here. Updated every week. Last updated {upd}.</p>
+<div class="wx-strip" id="wxStrip" aria-live="polite"><p class="note">Loading the Columbia forecast…</p></div>
+<p class="note"><a href="/weather">Full forecast and Lake Murray water level →</a></p>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Upcoming events</h2>
+<ul class="evlist">{evhtml}</ul>
+<p class="note">Dates and times come from each organizer and can change. Please confirm with the event before you go.</p>
+</div></section>
+<section class="band faq"><div class="wrap">
+<h2>Year-round local favorites</h2>
+<p class="lede">The places I recommend to every family moving to the Midlands.</p>
+<div class="favs">{fav}</div>
+</div></section>
+<section class="band contact"><div class="wrap"><h2>Thinking about moving to the Midlands?</h2><p class="lede">I'll help you find the neighborhood that fits the way you want to live.</p><div class="row" style="margin-top:18px"><a class="btn" href="/#areas" style="background:var(--gold);color:var(--navy);border-color:var(--gold)">Explore areas</a><a class="btn ghost" href="/#contact" style="color:#fff">Contact Gregg</a></div></div></section>
+</main>"""
+ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Upcoming events in Columbia, SC", "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": {"@type": "Event", "name": x["title"], "startDate": x["start"], "endDate": x.get("end", x["start"]), "location": {"@type": "Place", "name": x["where"], "address": x["area"] + ", SC"}, "description": x["desc"]}} for i, x in enumerate(evs)]}
+urls.append(page("things-to-do", "Things to Do in Columbia SC This Week | Events & Local Favorites",
+    "Upcoming events and things to do in Columbia, Lexington, Irmo, Chapin and Lake Murray, SC, plus the local forecast. Updated weekly by REALTOR® Gregg Johnson.",
+    body, script=TTD_JS, ld=ld))
+
+# ---------- weather ----------
+WXP_JS = WX_JS + r"""
+async function now(lat,lon,id){try{const p=await (await fetch("https://api.weather.gov/points/"+lat+","+lon)).json();
+const st=await (await fetch(p.properties.observationStations)).json();const o=await (await fetch(st.features[0].id+"/observations/latest")).json();
+const c=o.properties.temperature.value;const el=document.getElementById(id);if(c==null)return;el.querySelector(".t").textContent=Math.round(c*9/5+32)+"°F";el.querySelector(".d").textContent=o.properties.textDescription||""}catch(e){}}
+async function alerts(lat,lon){try{const a=await (await fetch("https://api.weather.gov/alerts/active?point="+lat+","+lon)).json();const box=document.getElementById("alerts");
+a.features.slice(0,3).forEach(f=>{const d=document.createElement("div");d.className="wx-alert";const h=document.createElement("b");h.textContent=f.properties.event;const p=document.createElement("p");p.style.margin="4px 0 0";p.textContent=f.properties.headline||"";d.append(h,p);box.append(d)})}catch(e){}}
+now(34.0007,-81.0348,"nowCola");alerts(34.0007,-81.0348);
+nws(34.0007,-81.0348,7).then(ps=>strip(document.getElementById("wxCola"),ps)).catch(()=>{document.getElementById("wxCola").innerHTML='<p>Forecast unavailable right now. See <a href="https://forecast.weather.gov/MapClick.php?lat=34.0007&lon=-81.0348" target="_blank" rel="noopener">weather.gov</a>.</p>'});
+nws(34.1013,-81.2665,7).then(ps=>strip(document.getElementById("wxLake"),ps)).catch(()=>{document.getElementById("wxLake").innerHTML='<p>Forecast unavailable right now. See <a href="https://forecast.weather.gov/MapClick.php?lat=34.1013&lon=-81.2665" target="_blank" rel="noopener">weather.gov</a>.</p>'});
+"""
+body = f"""{EXTRA_CSS}<main>
+<section class="band"><div class="wrap">
+<span class="rule"></span><h1>Columbia and Lake Murray weather</h1>
+<p class="lede">Live forecasts from the National Weather Service, plus Lake Murray water level information for boaters and lake homeowners.</p>
+<div id="alerts"></div>
+<div class="wx-now" id="nowCola"><span class="t">–</span><span><b>Columbia right now</b><br><span class="d" style="color:var(--mute)">Loading current conditions…</span></span></div>
+<h2 style="margin-top:34px">Columbia 7-day forecast</h2>
+<div class="wx-strip" id="wxCola"><p class="note">Loading…</p></div>
+<h2 style="margin-top:34px">Lake Murray 7-day forecast</h2>
+<div class="wx-strip" id="wxLake"><p class="note">Loading…</p></div>
+<p class="note">Forecast data: National Weather Service, Columbia office. <a href="https://www.weather.gov/cae/" target="_blank" rel="noopener">weather.gov/cae</a></p>
+</div></section>
+<section class="band faq"><div class="wrap lake">
+<div><span class="rule"></span><h2>Lake Murray water level</h2>
+<p>Dominion Energy manages Lake Murray and posts the current water level online. In summer the lake is usually kept near 358 feet.</p>
+<p>This fall and winter, Dominion Energy is drawing the lake down to about 350 feet to control aquatic vegetation. The lake is expected to stay near that level through the end of January 2027, then refill to its normal summer level by late spring, depending on rainfall.</p>
+<p>A drawdown is a good time for lake homeowners to inspect and repair docks, seawalls and shorelines. If you're shopping for a lake home, it's also a chance to see how a cove looks at low water.</p>
+<a class="btn" href="https://dominionenergy.com/LakeMurray" target="_blank" rel="noopener">Check today's lake level</a></div>
+<aside class="facts-box"><h3>Thinking about a lake home?</h3><p>Water depth, dock permits and shoreline rules matter as much as the view. I'll help you sort it all out.</p><a class="btn" href="/lake-murray" style="width:100%">Lake Murray guide</a><a class="btn ghost" href="/blog-buying-on-lake-murray" style="width:100%;margin-top:10px">7 questions to ask first</a></aside>
+</div></section>
+</main>"""
+urls.append(page("weather", "Columbia SC & Lake Murray Weather Forecast and Lake Level | Gregg Johnson",
+    "Live 7-day forecasts for Columbia and Lake Murray, SC from the National Weather Service, plus Lake Murray water level and drawdown information.",
+    body, script=WXP_JS))
 
 # ---------- sitemap + robots + 404 ----------
 today = datetime.date.today().isoformat()

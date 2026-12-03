@@ -1,0 +1,30 @@
+{
+"updated": "2026-12-03",
+"events": [
+ {"title":"Snowball Festival Christmas Craft Fair","start":"2026-12-03","end":"2026-12-06","when":"Dec 3 – 6","where":"Icehouse Amphitheater, Lexington","area":"Lexington","desc":"Lexington's small-town holiday tradition kicks off with a craft fair, plus festival fun around the Icehouse all weekend.","url":"https://www.experiencecolumbiasc.com/columbia-sc-events/"},
+ {"title":"Junior League Holiday Market","start":"2026-12-03","end":"2026-12-06","when":"Dec 3 – 6","where":"SC State Fairgrounds (Goodman and Cantey buildings)","area":"Columbia","desc":"One of the Midlands' biggest holiday shopping events, with vendors filling two fairgrounds buildings.","url":"https://www.experiencecolumbiasc.com/columbia-sc-events/events-all/"},
+ {"title":"First Thursday on Main","start":"2026-12-03","end":"2026-12-03","when":"Thu, Dec 3 · 5 – 9 pm","where":"Main Street, downtown Columbia","area":"Downtown Columbia","desc":"Live music, local artists and open galleries along Main Street on the first Thursday of every month.","url":"https://www.mainstcolasc.com/events/"},
+ {"title":"Cola Jazz Holiday Show","start":"2026-12-04","end":"2026-12-04","when":"Fri, Dec 4 · 6 – 8:30 pm","where":"Finlay Park, downtown Columbia","area":"Downtown Columbia","desc":"An evening of holiday jazz in the renovated Finlay Park.","url":"https://finlaypark.columbiasc.gov/events/"},
+ {"title":"Historic Holiday Evenings","start":"2026-12-04","end":"2026-12-18","when":"Fridays, Dec 4, 11 & 18 · 6 and 7 pm","where":"Robert Mills House and Hampton-Preston Mansion, 1616 Blanding St","area":"Downtown Columbia","desc":"Evening holiday tours of two of Columbia's landmark historic homes, hosted by Historic Columbia.","url":"https://whosonthemove.com/historic-columbia-december-2026-events/"},
+ {"title":"Carolina Carillon Holiday Parade","start":"2026-12-05","end":"2026-12-05","when":"Sat, Dec 5","where":"Downtown Columbia","area":"Downtown Columbia","desc":"Columbia's big downtown holiday parade, with floats, bands and Santa.","url":"https://www.sodacitizen.com/home/what-to-do-in-columbia-sc-december-2026"},
+ {"title":"Pentatonix in concert","start":"2026-12-05","end":"2026-12-05","when":"Sat, Dec 5","where":"Colonial Life Arena","area":"Downtown Columbia","desc":"The a cappella group brings its holiday show to Columbia.","url":"https://www.sodacitizen.com/home/what-to-do-in-columbia-sc-december-2026"},
+ {"title":"Local Artist Holiday Market","start":"2026-12-12","end":"2026-12-12","when":"Sat, Dec 12 · 11 am – 6 pm","where":"Finlay Park, downtown Columbia","area":"Downtown Columbia","desc":"Shop gifts from Midlands artists and makers in the park.","url":"https://finlaypark.columbiasc.gov/events/"},
+ {"title":"Winter Solstice Lantern Parade","start":"2026-12-21","end":"2026-12-21","when":"Mon, Dec 21 · 5 – 8 pm","where":"Finlay Park, downtown Columbia","area":"Downtown Columbia","desc":"A glowing lantern parade to mark the longest night of the year.","url":"https://finlaypark.columbiasc.gov/events/"},
+ {"title":"Fireflies Holiday Lights","start":"2026-11-20","end":"2027-01-03","when":"Nightly through early January","where":"Columbia Fireflies ballpark, BullStreet District","area":"Columbia","desc":"The Fireflies ballpark lights up for the holidays. A fun, easy family outing.","url":"https://www.sodacitizen.com/home/what-to-do-in-columbia-sc-december-2026"},
+ {"title":"Wild Lights at Riverbanks Zoo","start":"2026-11-20","end":"2027-01-10","when":"Select nights through Jan 10 · 5 – 9 pm","where":"Riverbanks Zoo & Garden","area":"Columbia","desc":"The zoo's long-running holiday tradition, now featuring dozens of giant handcrafted wildlife lanterns. Advance tickets required.","url":"https://riverbanks.org/events/wild-lights"}
+],
+"favorites": [
+ {"t":"Soda City Market","d":"Every Saturday morning, Main Street fills with farmers, food vendors and local makers.","a":"Downtown Columbia"},
+ {"t":"Riverbanks Zoo & Garden","d":"One of the Southeast's best zoos, plus a botanical garden across the Saluda River in West Columbia.","a":"Columbia / West Columbia","u":"https://riverbanks.org"},
+ {"t":"Lake Murray","d":"Boating, fishing, sandbars and lakeside dining, with public parks at the dam on both the Irmo and Lexington sides.","a":"Lake Murray","u":"https://dominionenergy.com/LakeMurray"},
+ {"t":"Three Rivers Greenway","d":"Miles of paved riverfront trail through Columbia, West Columbia and Cayce for walking, running and biking.","a":"West Columbia / Cayce"},
+ {"t":"Congaree National Park","d":"Boardwalk trails through old-growth floodplain forest, about a half-hour drive southeast of downtown.","a":"Hopkins","u":"https://www.nps.gov/cong/"},
+ {"t":"Saluda Shoals Park","d":"River access, trails, a splash pad and seasonal events along the Saluda River.","a":"Irmo"},
+ {"t":"Dreher Island State Park","d":"Islands, campsites and fishing on Lake Murray's north side.","a":"Chapin"},
+ {"t":"Sesquicentennial State Park","d":"A wooded park with a lake, trails and picnic spots in Northeast Columbia.","a":"Northeast Columbia"},
+ {"t":"SC State Museum & EdVenture","d":"Side-by-side museums on Gervais Street: state history and science, and a hands-on children's museum.","a":"Downtown Columbia"},
+ {"t":"Gamecock sports","d":"Football at Williams-Brice Stadium, basketball at Colonial Life Arena, and baseball at Founders Park.","a":"Columbia"},
+ {"t":"Columbia Fireflies baseball","d":"Minor League Baseball in the BullStreet District, spring through summer.","a":"Columbia"},
+ {"t":"Icehouse Amphitheater","d":"Outdoor concerts, movie nights and festivals in downtown Lexington.","a":"Lexington"}
+]
+}
