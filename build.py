@@ -47,7 +47,7 @@ HEADER = HEADER.replace('<a class="btn" href="/#contact">Contact Gregg</a>', '<a
 HEADER = re.sub(r'(<a href="/#faq">)[^<]*(</a>)', r'\1Q&amp;A\2', HEADER, count=1)
 HEADER = HEADER.replace('<div class="links">', '<div class="links" id="navLinks">')
 FOOTER = between('<footer class="band">', "</footer>", inclusive=True).replace('<span id="yr"></span>', str(datetime.date.today().year))
-FOOTER = FOOTER.replace('<p>Listing information is deemed reliable but not guaranteed.</p>', '<p><a href="/things-to-do" style="color:#fff">Things to do</a> · <a href="/where-to-eat" style="color:#fff">Where to eat</a> · <a href="/weather" style="color:#fff">Weather &amp; lake level</a> · <a href="/blog" style="color:#fff">Blog</a></p><p>Listing information is deemed reliable but not guaranteed.</p>')
+FOOTER = FOOTER.replace('<p>Listing information is deemed reliable but not guaranteed.</p>', '<p><a href="/things-to-do" style="color:#fff">Things to do</a> · <a href="/where-to-eat" style="color:#fff">Where to eat</a> · <a href="/mortgage-calculator" style="color:#fff">Mortgage calculator</a> · <a href="/weather" style="color:#fff">Weather &amp; lake level</a> · <a href="/blog" style="color:#fff">Blog</a></p><p>Listing information is deemed reliable but not guaranteed.</p>')
 
 SHARED_JS = """
 {const m=document.getElementById("menuBtn"),n=document.querySelector(".nav");if(m)m.addEventListener("click",()=>{const o=n.classList.toggle("open");m.setAttribute("aria-expanded",o)});
@@ -154,6 +154,7 @@ for a in AREAS:
 <aside class="facts-box"><h3>Quick facts</h3><dl><dt>County</dt><dd>{e(a['c'])}</dd><dt>Public schools</dt><dd>{e(a['s'])}</dd><dt>Getting around</dt><dd>{e(a['r'])}</dd></dl>
 <a class="btn" href="{CBH}{a['u']}/" target="_blank" rel="noopener" style="width:100%">Homes for sale in {e(a['n'])}</a>
 <a class="btn ghost" href="/?ask={urllib.parse.quote(a['n'])}#contact" style="width:100%;margin-top:10px">Ask Gregg about {e(a['n'])}</a>
+<a class="btn ghost" href="/mortgage-calculator" style="width:100%;margin-top:10px">Mortgage calculator</a>
 <a class="btn ghost" href="/where-to-eat#{DMAP.get(a['id'],'downtown')}" style="width:100%;margin-top:10px">Where to eat nearby</a>
 <p class="note">School assignments depend on the exact address. Always confirm with the district.</p></aside>
 </div></section>
@@ -282,6 +283,65 @@ urls.append(page("weather", "Columbia SC & Lake Murray Weather Forecast and Lake
     "Live 7-day forecasts for Columbia and Lake Murray, SC from the National Weather Service, plus Lake Murray water level and drawdown information.",
     body, script=WXP_JS))
 
+
+# ---------- mortgage calculator ----------
+RATE, RATE_ASOF = 7.21, "November 25, 2026"
+CALC_CSS = """<style>
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:26px}
+.calc label{display:block;font-weight:500;font-size:15px;margin:16px 0 6px}
+.calc input,.calc select{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.calc .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.calc input[type=range]{padding:0;border:0;background:none;accent-color:var(--gold)}
+.res{background:var(--navy);color:#fff;padding:clamp(22px,3vw,34px);position:sticky;top:96px}
+.res .big{font:500 clamp(42px,6vw,60px)/1.05 "Bodoni Moda",Georgia,serif;margin:6px 0 2px;color:#fff}
+.res table{width:100%;border-collapse:collapse;margin:18px 0}.res td{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.18)}.res td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.res .bar{display:flex;height:12px;margin-top:14px;overflow:hidden}.res .bar span{display:block}
+.res small{color:rgba(255,255,255,.75);display:block;line-height:1.45}
+@media(max-width:800px){.calc{grid-template-columns:minmax(0,1fr)}.res{position:static}}
+</style>"""
+CALC_JS = r"""
+const $=id=>document.getElementById(id);const fm=n=>"$"+Math.round(n).toLocaleString("en-US");
+let taxEdited=false,insEdited=false;
+$("tax").addEventListener("input",()=>taxEdited=true);$("ins").addEventListener("input",()=>insEdited=true);
+function calc(){const P=+$("price").value||0,dp=+$("down").value,r=(+$("rate").value||0)/1200,n=+$("term").value*12;
+$("downOut").textContent=dp+"% · "+fm(P*dp/100);
+if(!taxEdited)$("tax").value=Math.round(P*0.0055/10)*10;if(!insEdited)$("ins").value=Math.round((1200+P*0.0015)/10)*10;
+const L=P*(1-dp/100),pi=r?L*r/(1-Math.pow(1+r,-n)):L/n,tx=(+$("tax").value||0)/12,ins=(+$("ins").value||0)/12,hoa=+$("hoa").value||0,pmi=dp<20?L*0.005/12:0;
+const t=pi+tx+ins+hoa+pmi;$("total").textContent=fm(t)+"/mo";
+const rows=[["Principal & interest",pi,"#c4a052"],["Property taxes",tx,"#8fa3c9"],["Homeowners insurance",ins,"#d9cdb4"],["HOA",hoa,"#5f7bb0"],["Mortgage insurance (est.)",pmi,"#e8a87c"]].filter(x=>x[1]>0);
+$("rows").innerHTML=rows.map(x=>"<tr><td>"+x[0]+"</td><td>"+fm(x[1])+"</td></tr>").join("")+"<tr><td>Loan amount</td><td>"+fm(L)+"</td></tr><tr><td>Cash for down payment</td><td>"+fm(P-L)+"</td></tr>";
+$("bar").innerHTML=rows.map(x=>'<span style="width:'+(x[1]/t*100)+'%;background:'+x[2]+'"></span>').join("");
+$("pmiNote").style.display=dp<20?"block":"none";}
+document.querySelectorAll(".calc input,.calc select").forEach(i=>i.addEventListener("input",calc));
+const q=new URLSearchParams(location.search);if(q.get("price"))$("price").value=q.get("price");calc();
+"""
+body = f"""{CALC_CSS}<main>
+<section class="band"><div class="wrap">
+<span class="rule"></span><h1>Mortgage calculator</h1>
+<p class="lede">See what a home would really cost each month, including South Carolina property taxes, insurance and HOA dues, not just the loan payment.</p>
+<div class="calc">
+<form onsubmit="return false" aria-label="Mortgage calculator">
+<label for="price">Home price ($)</label><input id="price" type="number" inputmode="numeric" min="0" step="5000" value="400000">
+<label for="down">Down payment: <span id="downOut"></span></label><input id="down" type="range" min="0" max="50" step="1" value="20">
+<div class="two"><div><label for="rate">Interest rate (%)</label><input id="rate" type="number" inputmode="decimal" min="0" max="20" step="0.125" value="{RATE}"></div>
+<div><label for="term">Loan term</label><select id="term"><option value="30">30 years</option><option value="15">15 years</option></select></div></div>
+<div class="two"><div><label for="tax">Property taxes ($/year)</label><input id="tax" type="number" inputmode="numeric" min="0" step="50"></div>
+<div><label for="ins">Insurance ($/year)</label><input id="ins" type="number" inputmode="numeric" min="0" step="50"></div></div>
+<label for="hoa">HOA dues ($/month)</label><input id="hoa" type="number" inputmode="numeric" min="0" step="5" value="0">
+<p class="note">The interest rate starts at the national 30-year average from Freddie Mac ({RATE}% as of {RATE_ASOF}). Your rate depends on your credit, loan type and lender.</p>
+<p class="note">Taxes and insurance fill in with rough estimates for a primary home in the Midlands until you type your own. Taxes vary by county, school district and whether the home is your legal residence. Second homes and rentals pay much more. <a href="/blog-legal-residence-tax-break">Here's why.</a></p>
+</form>
+<div class="res" aria-live="polite"><small>Estimated monthly payment</small><div class="big" id="total">–</div>
+<div class="bar" id="bar"></div><table><tbody id="rows"></tbody></table>
+<small id="pmiNote">With less than 20% down, most conventional loans add mortgage insurance. It's estimated here at 0.5% of the loan per year.</small>
+<small style="margin-top:10px">This is an estimate for planning only, not a loan offer. Talk with a lender for exact numbers.</small>
+<a class="btn" href="/?ask=Mortgage%20and%20budget#contact" style="width:100%;margin-top:18px;background:var(--gold);color:var(--navy);border-color:var(--gold)">Talk with Gregg about your budget</a>
+<a class="btn ghost" href="/#listings" style="width:100%;margin-top:10px;color:#fff">Browse homes for sale</a></div>
+</div></div></section>
+</main>"""
+urls.append(page("mortgage-calculator", "Mortgage Calculator with SC Taxes & Insurance | Gregg Johnson Real Estate",
+    "Estimate your monthly payment on a Columbia, Lexington, Irmo, Chapin or Lake Murray home, including South Carolina property taxes, insurance, HOA and PMI.",
+    body, script=CALC_JS))
 
 # ---------- where to eat ----------
 DN = json.load(open(os.path.join(here, "dining.json"), encoding="utf-8"))
