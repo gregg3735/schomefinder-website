@@ -3,7 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gregg Johnson Real Estate</title>
+<title>Gregg Johnson Real Estate | Columbia, Lexington &amp; Lake Murray Homes</title>
+<meta name="description" content="Gregg Johnson, REALTOR® with Coldwell Banker Realty, helps you buy and sell homes in Columbia, Lexington, Irmo, Chapin and on Lake Murray, SC. Call (803) 730-6633.">
+<link rel="canonical" href="https://schomefinder.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gregg Johnson Real Estate">
+<meta property="og:title" content="Gregg Johnson Real Estate | Columbia, Lexington &amp; Lake Murray Homes">
+<meta property="og:description" content="Gregg Johnson, REALTOR® with Coldwell Banker Realty, helps you buy and sell homes in Columbia, Lexington, Irmo, Chapin and on Lake Murray, SC. Call (803) 730-6633.">
+<meta property="og:url" content="https://schomefinder.com/">
+<meta property="og:image" content="https://schomefinder.com/header.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/headshot.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
@@ -195,19 +205,22 @@ dialog::backdrop{background:rgba(8,14,34,.65)}
 @media(max-width:900px){.intro,.val,.fq,.about,.cgrid{grid-template-columns:minmax(0,1fr)}.portrait{max-width:380px}}
 @media(max-width:760px){.links{display:none}.cover{aspect-ratio:auto;height:230px;object-position:72% 50%}.dlg{grid-template-columns:minmax(0,1fr)}.dlg .thumb{min-height:220px}.fields,.fgrid{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.thumb svg{transition:none}}
+
+.menu-btn{display:none;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:inherit;font:500 15px Jost,sans-serif;border-radius:2px;cursor:pointer}
+@media(max-width:760px){.menu-btn{display:inline-flex;align-items:center}.nav .btn{display:none}.nav.open .links{display:flex;flex-direction:column;gap:0;width:100%;order:3;border-top:1px solid var(--line);padding-top:6px}.nav.open .links>a,.nav.open .dd-btn{padding:12px 0}.nav.open .dd{display:block}.nav.open .dd-menu{display:block;position:static;box-shadow:none;border:0;padding:0 0 6px 12px;min-width:0}.nav.open .dd-menu a{padding:8px 0}}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "RealEstateAgent", "name": "Gregg Johnson Real Estate", "url": "https://schomefinder.com/", "image": "https://schomefinder.com/headshot.jpg", "logo": "https://schomefinder.com/header.jpg", "telephone": "+1-803-730-6633", "email": "gregg.johnson@cbrealty.com", "address": {"@type": "PostalAddress", "streetAddress": "7464 Woodrow St", "addressLocality": "Irmo", "addressRegion": "SC", "postalCode": "29063", "addressCountry": "US"}, "areaServed": ["Lexington, SC", "Irmo, SC", "Chapin, SC", "Lake Murray, SC", "West Columbia, SC", "Cayce, SC", "Downtown Columbia, SC", "Blythewood, SC", "Northeast Columbia, SC", "Elgin, SC"], "founder": {"@type": "Person", "name": "Gregg Johnson"}, "description": "Gregg Johnson, REALTOR\u00ae with Coldwell Banker Realty, helps buyers and sellers across Columbia, Lexington, Irmo, Chapin and Lake Murray, SC."}</script>
 </head>
 <body>
 <header>
   <nav class="nav" aria-label="Main">
-    <a class="logo" href="#top"><span class="mono" aria-hidden="true">GJ</span><span><b>Gregg Johnson</b><small>Real Estate · Coldwell Banker Realty</small></span></a>
-    <div class="links">
-      <a href="#listings">Listings</a><div class="dd"><a href="#areas" class="dd-btn" aria-haspopup="true">Areas <span aria-hidden="true">▾</span></a><div class="dd-menu" id="ddmenu" role="menu"></div></div><a href="#valuation">Home value</a><a href="#faq">Buyer &amp; seller Q&amp;A</a><a href="#blog">Blog</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <a class="logo" href="/"><span class="mono" aria-hidden="true">GJ</span><span><b>Gregg Johnson</b><small>Real Estate · Coldwell Banker Realty</small></span></a>
+    <div class="links" id="navLinks">
+      <a href="/#listings">Listings</a><div class="dd"><a href="/#areas" class="dd-btn" aria-haspopup="true">Areas <span aria-hidden="true">▾</span></a><div class="dd-menu" id="ddmenu" role="menu"><a role="menuitem" href="/lexington">Lexington</a><a role="menuitem" href="/irmo">Irmo</a><a role="menuitem" href="/chapin">Chapin</a><a role="menuitem" href="/lake-murray">Lake Murray</a><a role="menuitem" href="/west-columbia">West Columbia</a><a role="menuitem" href="/cayce">Cayce</a><a role="menuitem" href="/downtown-columbia">Downtown Columbia</a><a role="menuitem" href="/blythewood">Blythewood</a><a role="menuitem" href="/northeast-columbia">Northeast Columbia</a><a role="menuitem" href="/elgin">Elgin</a><a role="menuitem" class="all" href="/#areas">All areas</a></div></div><a href="/#valuation">Home value</a><a href="/#faq">Buyer &amp; seller Q&amp;A</a><a href="/blog">Blog</a><a href="/#about">About</a><a href="/#contact">Contact</a>
     </div>
-    <a class="btn" href="#contact">Contact Gregg</a>
+    <a class="btn" href="/#contact">Contact Gregg</a><button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">☰ Menu</button>
   </nav>
 </header>
-
 <main id="top">
 <img class="cover" src="header.jpg" alt="Lake Murray dam towers at sunset with the Gregg Johnson Real Estate logo" width="2048" height="762">
 
@@ -223,7 +236,7 @@ dialog::backdrop{background:rgba(8,14,34,.65)}
       <h3>Search homes for sale</h3>
       <p style="color:var(--mute);margin-bottom:16px">Live MLS listings, updated throughout the day.</p>
       <label for="f-area">Area</label>
-      <select id="f-area"></select>
+      <select id="f-area"><option value="lexington">Lexington</option><option value="irmo">Irmo</option><option value="chapin">Chapin</option><option value="lake-murray">Lake Murray</option><option value="west-columbia">West Columbia</option><option value="cayce">Cayce</option><option value="columbia">Downtown Columbia</option><option value="blythewood">Blythewood</option><option value="columbia">Northeast Columbia</option><option value="elgin">Elgin</option><option value="columbia" selected>All of Columbia</option></select>
       <a class="btn" id="f-link" href="https://www.coldwellbankerhomes.com/sc/columbia/" target="_blank" rel="noopener" style="width:100%;margin-top:14px">Show homes for sale</a>
       <p class="sample">Opens live results on coldwellbankerhomes.com.</p>
     </form>
@@ -243,7 +256,7 @@ dialog::backdrop{background:rgba(8,14,34,.65)}
     <span class="rule"></span>
     <h2>Areas I serve</h2>
     <p class="lede">Columbia and the surrounding Midlands, from the shores of Lake Murray to the Sandhills. Here's a quick feel for each community.</p>
-    <div class="agrid" id="agrid"></div>
+    <div class="agrid" id="agrid"><a class="acard" href="/lexington"><img src="/area-lexington.jpg" alt="Lexington County Courthouse" loading="lazy"><span class="acard-b"><b>Lexington</b><span>The Lexington County seat, with established neighborhoods, newer communities, and easy reach of Lake Murray and I-20.</span><small>Lexington County School District One</small><em>Explore Lexington →</em></span></a><a class="acard" href="/irmo"><img src="/area-irmo.jpg" alt="Irmo Town Park" loading="lazy"><span class="acard-b"><b>Irmo</b><span>Wooded neighborhoods on the Lake Murray side of Columbia, home of the yearly Okra Strut festival.</span><small>Lexington-Richland School District Five</small><em>Explore Irmo →</em></span></a><a class="acard" href="/chapin"><img src="/area-chapin.jpg" alt="Beaufort Street, Chapin" loading="lazy"><span class="acard-b"><b>Chapin</b><span>Known as the Capital of Lake Murray: a small-town center, marinas, and lake living on the north shore.</span><small>Lexington-Richland School District Five</small><em>Explore Chapin →</em></span></a><a class="acard" href="/lake-murray"><img src="/area-lake-murray.jpg" alt="Lake Murray" loading="lazy"><span class="acard-b"><b>Lake Murray</b><span>Waterfront, water-view and lake-access homes along about 650 miles of shoreline, from the dam to Prosperity.</span><small>Several districts, depending on the shoreline</small><em>Explore Lake Murray →</em></span></a><a class="acard" href="/west-columbia"><img src="/area-west-columbia.jpg" alt="Congaree River and Gervais Street Bridge" loading="lazy"><span class="acard-b"><b>West Columbia</b><span>Across the Congaree from downtown, with the Riverwalk, State Street restaurants, and quick access to the city.</span><small>Lexington County School District Two</small><em>Explore West Columbia →</em></span></a><a class="acard" href="/cayce"><img src="/area-cayce.jpg" alt="Congaree River from Blossom Bridge" loading="lazy"><span class="acard-b"><b>Cayce</b><span>Riverfront parks and the Cayce Riverwalk, minutes from the University of South Carolina and the airport.</span><small>Lexington County School District Two</small><em>Explore Cayce →</em></span></a><a class="acard" href="/downtown-columbia"><img src="/area-downtown-columbia.jpg" alt="South Carolina State House" loading="lazy"><span class="acard-b"><b>Downtown Columbia</b><span>Historic neighborhoods, Main Street, the Vista, USC, and the Soda City Market on Saturday mornings.</span><small>Richland School District One</small><em>Explore Downtown Columbia →</em></span></a><a class="acard" href="/blythewood"><img src="/area-blythewood.jpg" alt="Hoffman House, Blythewood Town Hall" loading="lazy"><span class="acard-b"><b>Blythewood</b><span>Fast-growing north of Columbia, with newer neighborhoods, larger lots, and I-77 access.</span><small>Richland School District Two</small><em>Explore Blythewood →</em></span></a><a class="acard" href="/northeast-columbia"><img src="/area-northeast-columbia.jpg" alt="Sesquicentennial State Park" loading="lazy"><span class="acard-b"><b>Northeast Columbia</b><span>Popular planned communities, the Sandhills shopping area, and a short drive to Fort Jackson.</span><small>Richland School District Two</small><em>Explore Northeast Columbia →</em></span></a><a class="acard" href="/elgin"><img src="/area-elgin.jpg" alt="White Pond, Elgin" loading="lazy"><span class="acard-b"><b>Elgin</b><span>Small-town feel with room to spread out, just off I-20 east of Columbia.</span><small>Kershaw County School District</small><em>Explore Elgin →</em></span></a></div>
   </div>
 </section>
 
@@ -285,14 +298,14 @@ dialog::backdrop{background:rgba(8,14,34,.65)}
       <div class="tabs" role="group" aria-label="Choose questions" id="ftabs" style="display:inline-flex;margin-top:12px"><button aria-pressed="true" data-g="buy">Buying</button><button aria-pressed="false" data-g="sell">Selling</button></div>
       <p class="note">General information only, not legal or tax advice. Your closing attorney and lender can speak to your situation.</p>
     </div>
-    <div id="flist"></div>
+    <div id="flist"><div id="faq-buy"><details open><summary>How much do I need for a down payment?</summary><div><p>It depends on the loan. Some conventional loans allow as little as 3% down, FHA loans 3.5%, and VA and USDA loans can require nothing down for eligible buyers. A local lender can show you what fits, and I'm happy to introduce you to a few.</p></div></details><details><summary>Should I get pre-approved before I start looking?</summary><div><p>Yes. A pre-approval tells you your real budget and shows sellers you're ready, which matters when a good home gets several offers.</p></div></details><details><summary>What does it cost to work with you as a buyer?</summary><div><p>Before we tour homes, we'll sign a written buyer agreement that spells out my services and compensation. That compensation is negotiable, and in many sales it's paid wholly or partly by the seller. I'll walk you through every option up front.</p></div></details><details><summary>What is the due diligence period?</summary><div><p>Most South Carolina contracts give the buyer a due diligence period to inspect the home, review the survey and HOA documents, and confirm insurance. During that time you can negotiate repairs or end the contract under its terms. A due diligence fee is often paid to the seller, so we'll plan the length and terms together.</p></div></details><details><summary>Do I need an attorney?</summary><div><p>Yes. South Carolina requires a licensed attorney to handle residential closings. The buyer usually chooses the closing attorney, who searches title, prepares documents, and runs the closing.</p></div></details><details><summary>How do I keep my property taxes down?</summary><div><p>If the home will be your primary residence, apply for the 4% legal residence assessment with the county assessor. Owner-occupied homes are taxed at 4% of value instead of 6% and don't pay school operating taxes, which can save a lot every year.</p></div></details><details><summary>How long does buying take?</summary><div><p>Once your offer is accepted, a financed purchase often closes in about 30 to 45 days. A cash purchase can be faster.</p></div></details></div><div id="faq-sell" hidden><details open><summary>What is my home worth?</summary><div><p>The best answer comes from recent sales of similar homes nearby, adjusted for your home's condition, updates and location. Request a free valuation above and I'll prepare one for you.</p></div></details><details><summary>What should I do before listing?</summary><div><p>Declutter, handle small repairs, freshen paint where it's needed, and boost curb appeal. I'll walk through your home with you and point out the few changes that pay off most.</p></div></details><details><summary>How long will it take to sell?</summary><div><p>It depends on price, condition and location. A well-priced, well-presented home sells fastest, and I'll show you recent days-on-market for homes like yours.</p></div></details><details><summary>What does it cost to sell?</summary><div><p>Typical costs include the listing commission (always negotiable), your attorney's fees, the deed recording fee, any agreed buyer concessions, and paying off your mortgage. I'll give you an estimated net sheet before you list.</p></div></details><details><summary>Do I have to fix everything the inspection finds?</summary><div><p>No. During the buyer's due diligence period, repairs are a negotiation. You can agree to fix items, offer a credit, or decline, and the buyer decides whether to move forward.</p></div></details><details><summary>What do I have to disclose?</summary><div><p>Most South Carolina sellers must give buyers a Residential Property Condition Disclosure Statement covering known issues with the home. When in doubt, disclose. It protects you.</p></div></details><details><summary>Should I buy my next home first, or sell first?</summary><div><p>Both can work. We'll look at your finances, the market, and options like a contingent offer or a later move-out date so you only move once.</p></div></details></div></div>
   </div>
 </section>
 
 <section class="band" id="from-blog">
   <div class="wrap">
-    <div class="head"><div><span class="rule"></span><h2>From the blog</h2><p class="lede">Weekly tips and local market insight for buyers and sellers in the Midlands.</p></div><a class="btn ghost" href="#blog">All posts</a></div>
-    <div class="pgrid" id="pteaser"><p class="lede">Loading posts…</p></div>
+    <div class="head"><div><span class="rule"></span><h2>From the blog</h2><p class="lede">Weekly tips and local market insight for buyers and sellers in the Midlands.</p></div><a class="btn ghost" href="/blog">All posts</a></div>
+    <div class="pgrid" id="pteaser"><a class="pcard" href="/blog-legal-residence-tax-break"><small>Buying · December 3, 2026</small><b>South Carolina&#x27;s 4% legal residence rate: the tax break every new homeowner should claim</b><span>If you just bought a home you live in, one form with the county can noticeably cut your property tax bill. Here&#x27;s what it is and how to apply.</span></a><a class="pcard" href="/blog-buying-on-lake-murray"><small>Lake Murray · December 3, 2026</small><b>Buying on Lake Murray: 7 questions to ask before you fall in love with the view</b><span>Lake homes come with questions that inland homes don&#x27;t. Here&#x27;s my checklist from years of helping buyers on the water.</span></a><a class="pcard" href="/blog-selling-in-winter"><small>Selling · December 3, 2026</small><b>Thinking of selling this winter? Why the colder months can work in your favor</b><span>Spring gets the attention, but listing between Thanksgiving and February has real advantages in the Midlands. Here&#x27;s how to make the most of it.</span></a></div>
   </div>
 </section>
 
@@ -341,142 +354,26 @@ dialog::backdrop{background:rgba(8,14,34,.65)}
   </div>
 </section>
 </main>
-<div id="areaview" hidden></div>
-<div id="blogview" hidden></div>
-
 <footer class="band">
   <div class="wrap">
     <div><p><strong style="color:#fff">Gregg Johnson Real Estate</strong> · Coldwell Banker Realty, Irmo &amp; Lake Murray office, 7464 Woodrow St, Irmo, SC 29063</p><p>Gregg Johnson, REALTOR® · SC license #42199 · (803) 730-6633 · gregg.johnson@cbrealty.com · Equal Housing Opportunity</p></div>
-    <div><p>Listing information is deemed reliable but not guaranteed.</p><p>© <span id="yr"></span> Gregg Johnson. All rights reserved.</p></div>
+    <div><p>Listing information is deemed reliable but not guaranteed.</p><p>© 2026 Gregg Johnson. All rights reserved.</p></div>
   </div>
 </footer>
-
-
 <script>
-{
-const AREAS=[
- {id:"lexington",n:"Lexington",u:"lexington",s:"Lexington County School District One",c:"Lexington County",r:"I-20, US-1 and US-378",d:"The Lexington County seat, with established neighborhoods, newer communities, and easy reach of Lake Murray and I-20.",
-  p:["Lexington blends a historic small-town center with some of the Midlands' most popular newer neighborhoods. Families are drawn by Lexington School District One, and the town keeps adding parks, restaurants and events without losing its friendly feel.","Homes range from established brick ranches near downtown to newer subdivisions with pools and walking trails, plus lake-access communities toward Lake Murray."],
-  h:["The Old Mill, a restored textile mill with shops and dining","Concerts and movie nights at the Icehouse Amphitheater","Virginia Hylton Park and Gibson Pond Park","Lexington County Blowfish summer baseball"],
-  ph:["Ralph Hightower","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Lexington_County_Courthouse,_Lexington,_South_Carolina.JPG","Lexington County Courthouse"]},
- {id:"irmo",n:"Irmo",u:"irmo",s:"Lexington-Richland School District Five",c:"Lexington and Richland counties",r:"I-26 and Lake Murray Boulevard",d:"Wooded neighborhoods on the Lake Murray side of Columbia, home of the yearly Okra Strut festival.",
-  p:["Irmo is where I was born and raised, so this one is personal. Tree-lined neighborhoods, District Five schools, and the lake minutes away make it a favorite for families and anyone who wants space without a long commute.","You'll find everything from starter homes to waterfront properties near the dam, with shopping and dining close by in the Harbison area."],
-  h:["The Okra Strut, Irmo's hometown festival every fall","Saluda Shoals Park along the Saluda River","Irmo Town Park and community events","Quick access to Lake Murray and the dam"],
-  ph:["Thomas Kirchel","CC0","https://commons.wikimedia.org/wiki/File:Irmo_Town_Park_Irmo,_SC.jpg","Irmo Town Park"]},
- {id:"chapin",n:"Chapin",u:"chapin",s:"Lexington-Richland School District Five",c:"Lexington and Richland counties",r:"I-26 and US-76",d:"Known as the Capital of Lake Murray: a small-town center, marinas, and lake living on the north shore.",
-  p:["Chapin calls itself the Capital of Lake Murray, and it earns the title. The town center along Beaufort Street has local shops and restaurants, while the surrounding area offers waterfront homes, marinas and quiet country roads.","Buyers love Chapin for District Five schools, lake access, and a slower pace that's still an easy drive to Columbia on I-26."],
-  h:["Shops and restaurants on Beaufort Street","Dreher Island State Park on Lake Murray","The Chapin Labor Day Festival","Marinas, boat ramps and lake communities"],
-  ph:["Brian Stansberry","CC BY 4.0","https://commons.wikimedia.org/wiki/File:Chapin-Beaufort-Street.jpg","Beaufort Street, Chapin"]},
- {id:"lake-murray",n:"Lake Murray",u:"lake-murray",s:"Several districts, depending on the shoreline",c:"Lexington, Richland, Saluda and Newberry counties",r:"I-26, I-20 and the Lake Murray Dam road",d:"Waterfront, water-view and lake-access homes along about 650 miles of shoreline, from the dam to Prosperity.",
-  p:["Lake Murray is the heart of Midlands living, and it's where you'll find me on my days off. With about 650 miles of shoreline, the lake offers everything from luxury waterfront estates to cozy cottages and neighborhoods with community boat access.","Buying on the lake comes with its own questions: dock permits, water depth, shoreline rules and flood insurance. I'll help you sort through every one."],
-  h:["Boating, fishing and sandbar weekends","Dreher Island State Park","The walking path across the Lake Murray Dam","Summer evenings watching the purple martins return to their island roost"],
-  ph:["Thomas Kirchel","CC0","https://commons.wikimedia.org/wiki/File:Pine_Island_State_Park_Lake_Murray,_SC.jpg","Lake Murray"]},
- {id:"west-columbia",n:"West Columbia",u:"west-columbia",s:"Lexington County School District Two",c:"Lexington County",r:"I-26, I-77 and US-1",d:"Across the Congaree from downtown, with the Riverwalk, State Street restaurants, and quick access to the city.",
-  p:["West Columbia sits right across the river from downtown, so you get city access without city prices. Its riverfront has become one of the Midlands' best places to walk, run or bike.","Neighborhoods range from classic mid-century homes to new townhomes, all close to Columbia Metropolitan Airport and the interstates."],
-  h:["The West Columbia Riverwalk along the Congaree","Restaurants and shops on State Street and Meeting Street","Minutes to downtown Columbia and USC","Close to Columbia Metropolitan Airport"],
-  ph:["Dr. Blazer","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:West_Columbia,_SC_from_Richland_Coutny.jpg","Congaree River and Gervais Street Bridge"]},
- {id:"cayce",n:"Cayce",u:"cayce",s:"Lexington County School District Two",c:"Lexington and Richland counties",r:"I-26, I-77 and Knox Abbott Drive",d:"Riverfront parks and the Cayce Riverwalk, minutes from the University of South Carolina and the airport.",
-  p:["Cayce offers established, affordable neighborhoods along the Congaree River, just minutes from the University of South Carolina and downtown.","It's a great fit for first-time buyers, university staff and anyone who wants a quick commute with a riverfront park nearby."],
-  h:["The Cayce Riverwalk and river access","Cayce Historical Museum","Minutes to USC and downtown Columbia","Easy access to I-26 and I-77"],
-  ph:["Yellowcard","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Congaree_River_Columbia_2023,_Blossom_Bridge,_Highway_US_321.jpg","Congaree River from Blossom Bridge"]},
- {id:"downtown-columbia",n:"Downtown Columbia",u:"columbia",s:"Richland School District One",c:"Richland County",r:"I-126, I-77 and Assembly Street",d:"Historic neighborhoods, Main Street, the Vista, USC, and the Soda City Market on Saturday mornings.",
-  p:["Downtown Columbia puts the State House, the University of South Carolina, Main Street and the Vista within a few minutes of home. Historic neighborhoods like Shandon, Rosewood and Elmwood Park offer character homes on walkable streets.","Condos and lofts near Main Street and the Vista suit buyers who want to walk to dinner, games and shows."],
-  h:["Soda City Market on Main Street every Saturday","Gamecock games and the University of South Carolina","Columbia Fireflies baseball at Segra Park","Restaurants and nightlife in the Vista and Five Points"],
-  ph:["Farragutful","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:2018_South_Carolina_State_House_(cropped).jpg","South Carolina State House"]},
- {id:"blythewood",n:"Blythewood",u:"blythewood",s:"Richland School District Two",c:"Richland and Fairfield counties",r:"I-77 and US-21",d:"Fast-growing north of Columbia, with newer neighborhoods, larger lots, and I-77 access.",
-  p:["Blythewood has grown quickly while keeping its small-town character. Richland Two schools, newer neighborhoods and larger lots make it popular with families who want room to grow.","I-77 puts downtown Columbia and the Northeast's shopping within an easy drive."],
-  h:["Doko Meadows Park and town events","The historic Hoffman House, now Town Hall","Richland School District Two","Quick I-77 commute to Columbia"],
-  ph:["Eastward Gypsy","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:George_P._Hoffman_House,_aka_Blythewood_Town_Hall.jpg","Hoffman House, Blythewood Town Hall"]},
- {id:"northeast-columbia",n:"Northeast Columbia",u:"columbia",s:"Richland School District Two",c:"Richland County",r:"I-20, I-77 and Two Notch Road",d:"Popular planned communities, the Sandhills shopping area, and a short drive to Fort Jackson.",
-  p:["Northeast Columbia is known for popular planned communities, Richland Two schools, and everyday convenience. Shopping and dining around the Village at Sandhill are close by.","Its location near Fort Jackson makes it a natural choice for military families, and I'm glad to help with VA loans and relocation timing."],
-  h:["Sesquicentennial State Park, called Sesqui by locals","The Village at Sandhill shopping and dining","Lake communities like Lake Carolina","Close to Fort Jackson"],
-  ph:["Joey Glockner","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Sesquicentennial_State_Park.jpg","Sesquicentennial State Park"]},
- {id:"elgin",n:"Elgin",u:"elgin",s:"Kershaw County School District",c:"Kershaw County",r:"I-20 and US-1",d:"Small-town feel with room to spread out, just off I-20 east of Columbia.",
-  p:["Elgin offers a true small-town feel with room to spread out. Larger lots, newer homes and country properties attract buyers who want space while staying close to Columbia.","With I-20 nearby, Northeast Columbia's shopping and Fort Jackson are a short drive away."],
-  h:["Larger lots and country properties","White Pond and the area's natural spaces","Kershaw County schools","Easy I-20 access to Columbia and Camden"],
-  ph:["Cryptohydrate","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:White_Pond,_Elgin_SC.jpg","White Pond, Elgin"]}
-];
-const FAQ={buy:[
- ["How much do I need for a down payment?","It depends on the loan. Some conventional loans allow as little as 3% down, FHA loans 3.5%, and VA and USDA loans can require nothing down for eligible buyers. A local lender can show you what fits, and I'm happy to introduce you to a few."],
- ["Should I get pre-approved before I start looking?","Yes. A pre-approval tells you your real budget and shows sellers you're ready, which matters when a good home gets several offers."],
- ["What does it cost to work with you as a buyer?","Before we tour homes, we'll sign a written buyer agreement that spells out my services and compensation. That compensation is negotiable, and in many sales it's paid wholly or partly by the seller. I'll walk you through every option up front."],
- ["What is the due diligence period?","Most South Carolina contracts give the buyer a due diligence period to inspect the home, review the survey and HOA documents, and confirm insurance. During that time you can negotiate repairs or end the contract under its terms. A due diligence fee is often paid to the seller, so we'll plan the length and terms together."],
- ["Do I need an attorney?","Yes. South Carolina requires a licensed attorney to handle residential closings. The buyer usually chooses the closing attorney, who searches title, prepares documents, and runs the closing."],
- ["How do I keep my property taxes down?","If the home will be your primary residence, apply for the 4% legal residence assessment with the county assessor. Owner-occupied homes are taxed at 4% of value instead of 6% and don't pay school operating taxes, which can save a lot every year."],
- ["How long does buying take?","Once your offer is accepted, a financed purchase often closes in about 30 to 45 days. A cash purchase can be faster."]
-],sell:[
- ["What is my home worth?","The best answer comes from recent sales of similar homes nearby, adjusted for your home's condition, updates and location. Request a free valuation above and I'll prepare one for you."],
- ["What should I do before listing?","Declutter, handle small repairs, freshen paint where it's needed, and boost curb appeal. I'll walk through your home with you and point out the few changes that pay off most."],
- ["How long will it take to sell?","It depends on price, condition and location. A well-priced, well-presented home sells fastest, and I'll show you recent days-on-market for homes like yours."],
- ["What does it cost to sell?","Typical costs include the listing commission (always negotiable), your attorney's fees, the deed recording fee, any agreed buyer concessions, and paying off your mortgage. I'll give you an estimated net sheet before you list."],
- ["Do I have to fix everything the inspection finds?","No. During the buyer's due diligence period, repairs are a negotiation. You can agree to fix items, offer a credit, or decline, and the buyer decides whether to move forward."],
- ["What do I have to disclose?","Most South Carolina sellers must give buyers a Residential Property Condition Disclosure Statement covering known issues with the home. When in doubt, disclose. It protects you."],
- ["Should I buy my next home first, or sell first?","Both can work. We'll look at your finances, the market, and options like a contingent offer or a later move-out date so you only move once."]
-]};
+{const m=document.getElementById("menuBtn"),n=document.querySelector(".nav");if(m)m.addEventListener("click",()=>{const o=n.classList.toggle("open");m.setAttribute("aria-expanded",o)});
+const d=document.querySelector(".dd-btn");if(d)d.addEventListener("click",ev=>{if(matchMedia("(hover: none)").matches&&!n.classList.contains("open")){const p=d.parentElement;if(!p.classList.contains("open")){ev.preventDefault();p.classList.add("open")}}});}
+
 const $=id=>document.getElementById(id);
-const CBH="https://www.coldwellbankerhomes.com/sc/";
-$("agrid").innerHTML=AREAS.map(a=>`<a class="acard" href="#${a.id}"><img src="area-${a.id}.jpg" alt="${a.ph[3]}" loading="lazy"><span class="acard-b"><b>${a.n}</b><span>${a.d}</span><small>${a.s}</small><em>Explore ${a.n} →</em></span></a>`).join("");
-const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function areaPage(a){
-  const others=AREAS.filter(x=>x!==a).map(x=>`<a href="#${x.id}">${x.n}</a>`).join("");
-  return `<div class="abanner"><img src="area-${a.id}.jpg" alt="${a.ph[3]}"><div class="abanner-t"><a href="#areas" class="back">← All areas</a><h1>${a.n}</h1><p>${a.d}</p></div></div>
-  <p class="credit">Photo: ${a.ph[3]}, by ${esc(a.ph[0])}, <a href="${a.ph[2]}" target="_blank" rel="noopener">${a.ph[1]}</a>${a.ph[1]==="CC0"?"":", cropped"}</p>
-  <section class="band"><div class="wrap apage">
-    <div><span class="rule"></span><h2>Living in ${a.n}</h2>${a.p.map(t=>`<p>${t}</p>`).join("")}
-      <h3 style="margin:28px 0 12px">What people love</h3><ul class="hl">${a.h.map(t=>`<li>${t}</li>`).join("")}</ul></div>
-    <aside class="facts-box"><h3>Quick facts</h3><dl><dt>County</dt><dd>${a.c}</dd><dt>Public schools</dt><dd>${a.s}</dd><dt>Getting around</dt><dd>${a.r}</dd></dl>
-      <a class="btn" href="${CBH}${a.u}/" target="_blank" rel="noopener" style="width:100%">Homes for sale in ${a.n}</a>
-      <a class="btn ghost" href="#contact" data-area="${a.n}" style="width:100%;margin-top:10px">Ask Gregg about ${a.n}</a>
-      <p class="note">School assignments depend on the exact address. Always confirm with the district.</p></aside>
-  </div></section>
-  <section class="band faq"><div class="wrap"><h3>Explore other areas</h3><div class="others">${others}</div></div></section>`;
-}
-let POSTS=null;
-const fmtDate=d=>{const [y,m,dd]=d.split("-").map(Number);return new Date(y,m-1,dd).toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"})};
-const pcard=p=>`<a class="pcard" href="#post-${esc(p.slug)}"><small>${esc(p.tag||"Tips")} · ${fmtDate(p.date)}</small><b>${esc(p.title)}</b><span>${esc(p.summary)}</span></a>`;
-function loadPosts(){if(POSTS)return Promise.resolve(POSTS);return fetch("posts.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{POSTS=j.sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);return POSTS}).catch(()=>{POSTS=[];return POSTS})}
-function blogList(){return `<section class="band"><div class="wrap"><a href="#top" class="back" style="color:inherit">← Home</a><span class="rule" style="margin-top:12px"></span><h1>Real estate tips and trends</h1><p class="lede">A new post every week on buying, selling and living in Columbia, Lexington and around Lake Murray.</p><div class="pgrid" style="margin-top:30px">${POSTS.length?POSTS.map(pcard).join(""):'<p class="lede">New posts are on the way.</p>'}</div></div></section>`}
-function blogPost(p){const body=p.body.map(x=>typeof x==="string"?`<p>${esc(x)}</p>`:x.h?`<h2>${esc(x.h)}</h2>`:x.ul?`<ul>${x.ul.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`:"").join("");
- const src=(p.sources||[]).length?`<div class="src"><b>Sources</b><br>${p.sources.map(s=>`<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>`).join("<br>")}</div>`:"";
- const more=POSTS.filter(x=>x!==p).slice(0,3);
- return `<section class="band"><article class="post"><a href="#blog" class="back" style="color:inherit">← All posts</a><h1>${esc(p.title)}</h1><div class="meta">${esc(p.tag||"Tips")} · ${fmtDate(p.date)} · By Gregg Johnson</div>${body}${src}<div class="cta"><b>Questions about buying or selling?</b><p style="margin:6px 0 12px">Call or text me at (803) 730-6633, or send a message.</p><a class="btn" href="#contact">Contact Gregg</a></div></article></section>${more.length?`<section class="band faq"><div class="wrap"><h2 style="font-size:30px;margin-bottom:20px">More from the blog</h2><div class="pgrid">${more.map(pcard).join("")}</div></div></section>`:""}`}
-function show(view){for(const id of ["top","areaview","blogview"])$(id).hidden=id!==view}
-function route(){
-  const h=location.hash.slice(1),a=AREAS.find(x=>x.id===h);
-  if(a){$("areaview").innerHTML=areaPage(a);show("areaview");document.title=a.n+" | Gregg Johnson Real Estate";window.scrollTo(0,0);return}
-  if(h==="blog"||h.startsWith("post-")){loadPosts().then(()=>{const p=POSTS.find(x=>"post-"+x.slug===h);if(h!=="blog"&&!p){location.hash="blog";return}$("blogview").innerHTML=p?blogPost(p):blogList();show("blogview");document.title=(p?p.title:"Blog")+" | Gregg Johnson Real Estate";window.scrollTo(0,0)});return}
-  const wasOther=$("top").hidden;show("top");document.title="Gregg Johnson Real Estate";
-  if(wasOther){const t=h&&document.getElementById(h);if(t)t.scrollIntoView();else window.scrollTo(0,0)}
-}
-loadPosts().then(ps=>{$("pteaser").innerHTML=ps.length?ps.slice(0,3).map(pcard).join(""):'<p class="lede">New posts are on the way.</p>'});
-window.addEventListener("hashchange",route);
-document.addEventListener("click",e=>{const b=e.target.closest("[data-area]");if(b){$("c-topic").value="Buying";$("c-msg").value=`I'd like to learn more about homes in ${b.dataset.area}.`}});
-$("f-area").innerHTML=AREAS.map(a=>`<option value="${a.u}"${a.u==="columbia"&&a.n==="Downtown Columbia"?"":""}>${a.n}</option>`).join("")+'<option value="columbia" selected>All of Columbia</option>';
-const setLink=()=>{$("f-link").href=CBH+$("f-area").value+"/"};$("f-area").addEventListener("change",setLink);setLink();
-$("finder").addEventListener("submit",e=>e.preventDefault());
-function faq(g){$("flist").innerHTML=FAQ[g].map(([q,a],i)=>`<details${i===0?" open":""}><summary>${q}</summary><div><p>${a}</p></div></details>`).join("")}
-$("ftabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;for(const t of e.currentTarget.children)t.setAttribute("aria-pressed",t===b);faq(b.dataset.g)});
-function wire(id,doneId,what){
-  const f=$(id),d=$(doneId);
-  f.addEventListener("submit",e=>{
-    e.preventDefault();let ok=true;
-    for(const i of f.querySelectorAll("[required]")){
-      const er=i.parentElement.querySelector(".err"),v=i.value.trim();
-      let m="";if(!v)m="Please fill this in.";else if(i.type==="email"&&!/^\S+@\S+\.\S+$/.test(v))m="Please enter a valid email.";
-      if(er)er.textContent=m;if(m&&ok){i.focus();ok=false}
-    }
-    if(!ok)return;
-    const n=f.querySelector("[autocomplete=name]").value.trim().split(" ")[0];
-    d.textContent=`Thank you, ${n}. Your ${what} is ready. This preview doesn't send messages yet; for now, please call or text (803) 730-6633 or email gregg.johnson@cbrealty.com.`;d.classList.add("on");
-  });
-}
+const fa=$("f-area"),fl=$("f-link");const setLink=()=>{fl.href="https://www.coldwellbankerhomes.com/sc/"+fa.value+"/"};fa.addEventListener("change",setLink);setLink();
+$("finder").addEventListener("submit",ev=>ev.preventDefault());
+$("ftabs").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;for(const t of ev.currentTarget.children)t.setAttribute("aria-pressed",t===b);$("faq-buy").hidden=b.dataset.g!=="buy";$("faq-sell").hidden=b.dataset.g!=="sell"});
+const q=new URLSearchParams(location.search).get("ask");if(q){$("c-topic").value="Buying";$("c-msg").value="I'd like to learn more about homes in "+q.slice(0,60)+"."}
+function wire(id,doneId,what){const f=$(id),d=$(doneId);f.addEventListener("submit",ev=>{ev.preventDefault();let ok=true;
+for(const i of f.querySelectorAll("[required]")){const er=i.parentElement.querySelector(".err"),v=i.value.trim();let m="";if(!v)m="Please fill this in.";else if(i.type==="email"&&!/^\S+@\S+\.\S+$/.test(v))m="Please enter a valid email.";if(er)er.textContent=m;if(m&&ok){i.focus();ok=false}}
+if(!ok)return;const n=f.querySelector("[autocomplete=name]").value.trim().split(" ")[0];
+d.textContent="Thank you, "+n+". Your "+what+" is ready. For now, please call or text (803) 730-6633 or email gregg.johnson@cbrealty.com.";d.classList.add("on")})}
 wire("valForm","valDone","valuation request");wire("cForm","cDone","message");
-$("yr").textContent=new Date().getFullYear();
-faq("buy");route();
-$("ddmenu").innerHTML=AREAS.map(a=>`<a role="menuitem" href="#${a.id}">${a.n}</a>`).join("")+'<a role="menuitem" class="all" href="#areas">All areas</a>';
-document.querySelector(".dd-btn").addEventListener("click",e=>{if(matchMedia("(hover: none)").matches){const d=e.currentTarget.parentElement;if(!d.classList.contains("open")){e.preventDefault();d.classList.add("open")}}});
-$("ddmenu").addEventListener("click",()=>{const d=document.querySelector(".dd");d.classList.remove("open");document.activeElement.blur()});
-}
 </script>
 </body>
 </html>

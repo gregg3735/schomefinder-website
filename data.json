@@ -1,0 +1,316 @@
+{
+ "AREAS": [
+  {
+   "id": "lexington",
+   "n": "Lexington",
+   "u": "lexington",
+   "s": "Lexington County School District One",
+   "c": "Lexington County",
+   "r": "I-20, US-1 and US-378",
+   "d": "The Lexington County seat, with established neighborhoods, newer communities, and easy reach of Lake Murray and I-20.",
+   "p": [
+    "Lexington blends a historic small-town center with some of the Midlands' most popular newer neighborhoods. Families are drawn by Lexington School District One, and the town keeps adding parks, restaurants and events without losing its friendly feel.",
+    "Homes range from established brick ranches near downtown to newer subdivisions with pools and walking trails, plus lake-access communities toward Lake Murray."
+   ],
+   "h": [
+    "The Old Mill, a restored textile mill with shops and dining",
+    "Concerts and movie nights at the Icehouse Amphitheater",
+    "Virginia Hylton Park and Gibson Pond Park",
+    "Lexington County Blowfish summer baseball"
+   ],
+   "ph": [
+    "Ralph Hightower",
+    "CC BY-SA 3.0",
+    "https://commons.wikimedia.org/wiki/File:Lexington_County_Courthouse,_Lexington,_South_Carolina.JPG",
+    "Lexington County Courthouse"
+   ]
+  },
+  {
+   "id": "irmo",
+   "n": "Irmo",
+   "u": "irmo",
+   "s": "Lexington-Richland School District Five",
+   "c": "Lexington and Richland counties",
+   "r": "I-26 and Lake Murray Boulevard",
+   "d": "Wooded neighborhoods on the Lake Murray side of Columbia, home of the yearly Okra Strut festival.",
+   "p": [
+    "Irmo is where I was born and raised, so this one is personal. Tree-lined neighborhoods, District Five schools, and the lake minutes away make it a favorite for families and anyone who wants space without a long commute.",
+    "You'll find everything from starter homes to waterfront properties near the dam, with shopping and dining close by in the Harbison area."
+   ],
+   "h": [
+    "The Okra Strut, Irmo's hometown festival every fall",
+    "Saluda Shoals Park along the Saluda River",
+    "Irmo Town Park and community events",
+    "Quick access to Lake Murray and the dam"
+   ],
+   "ph": [
+    "Thomas Kirchel",
+    "CC0",
+    "https://commons.wikimedia.org/wiki/File:Irmo_Town_Park_Irmo,_SC.jpg",
+    "Irmo Town Park"
+   ]
+  },
+  {
+   "id": "chapin",
+   "n": "Chapin",
+   "u": "chapin",
+   "s": "Lexington-Richland School District Five",
+   "c": "Lexington and Richland counties",
+   "r": "I-26 and US-76",
+   "d": "Known as the Capital of Lake Murray: a small-town center, marinas, and lake living on the north shore.",
+   "p": [
+    "Chapin calls itself the Capital of Lake Murray, and it earns the title. The town center along Beaufort Street has local shops and restaurants, while the surrounding area offers waterfront homes, marinas and quiet country roads.",
+    "Buyers love Chapin for District Five schools, lake access, and a slower pace that's still an easy drive to Columbia on I-26."
+   ],
+   "h": [
+    "Shops and restaurants on Beaufort Street",
+    "Dreher Island State Park on Lake Murray",
+    "The Chapin Labor Day Festival",
+    "Marinas, boat ramps and lake communities"
+   ],
+   "ph": [
+    "Brian Stansberry",
+    "CC BY 4.0",
+    "https://commons.wikimedia.org/wiki/File:Chapin-Beaufort-Street.jpg",
+    "Beaufort Street, Chapin"
+   ]
+  },
+  {
+   "id": "lake-murray",
+   "n": "Lake Murray",
+   "u": "lake-murray",
+   "s": "Several districts, depending on the shoreline",
+   "c": "Lexington, Richland, Saluda and Newberry counties",
+   "r": "I-26, I-20 and the Lake Murray Dam road",
+   "d": "Waterfront, water-view and lake-access homes along about 650 miles of shoreline, from the dam to Prosperity.",
+   "p": [
+    "Lake Murray is the heart of Midlands living, and it's where you'll find me on my days off. With about 650 miles of shoreline, the lake offers everything from luxury waterfront estates to cozy cottages and neighborhoods with community boat access.",
+    "Buying on the lake comes with its own questions: dock permits, water depth, shoreline rules and flood insurance. I'll help you sort through every one."
+   ],
+   "h": [
+    "Boating, fishing and sandbar weekends",
+    "Dreher Island State Park",
+    "The walking path across the Lake Murray Dam",
+    "Summer evenings watching the purple martins return to their island roost"
+   ],
+   "ph": [
+    "Thomas Kirchel",
+    "CC0",
+    "https://commons.wikimedia.org/wiki/File:Pine_Island_State_Park_Lake_Murray,_SC.jpg",
+    "Lake Murray"
+   ]
+  },
+  {
+   "id": "west-columbia",
+   "n": "West Columbia",
+   "u": "west-columbia",
+   "s": "Lexington County School District Two",
+   "c": "Lexington County",
+   "r": "I-26, I-77 and US-1",
+   "d": "Across the Congaree from downtown, with the Riverwalk, State Street restaurants, and quick access to the city.",
+   "p": [
+    "West Columbia sits right across the river from downtown, so you get city access without city prices. Its riverfront has become one of the Midlands' best places to walk, run or bike.",
+    "Neighborhoods range from classic mid-century homes to new townhomes, all close to Columbia Metropolitan Airport and the interstates."
+   ],
+   "h": [
+    "The West Columbia Riverwalk along the Congaree",
+    "Restaurants and shops on State Street and Meeting Street",
+    "Minutes to downtown Columbia and USC",
+    "Close to Columbia Metropolitan Airport"
+   ],
+   "ph": [
+    "Dr. Blazer",
+    "CC BY-SA 4.0",
+    "https://commons.wikimedia.org/wiki/File:West_Columbia,_SC_from_Richland_Coutny.jpg",
+    "Congaree River and Gervais Street Bridge"
+   ]
+  },
+  {
+   "id": "cayce",
+   "n": "Cayce",
+   "u": "cayce",
+   "s": "Lexington County School District Two",
+   "c": "Lexington and Richland counties",
+   "r": "I-26, I-77 and Knox Abbott Drive",
+   "d": "Riverfront parks and the Cayce Riverwalk, minutes from the University of South Carolina and the airport.",
+   "p": [
+    "Cayce offers established, affordable neighborhoods along the Congaree River, just minutes from the University of South Carolina and downtown.",
+    "It's a great fit for first-time buyers, university staff and anyone who wants a quick commute with a riverfront park nearby."
+   ],
+   "h": [
+    "The Cayce Riverwalk and river access",
+    "Cayce Historical Museum",
+    "Minutes to USC and downtown Columbia",
+    "Easy access to I-26 and I-77"
+   ],
+   "ph": [
+    "Yellowcard",
+    "CC BY-SA 4.0",
+    "https://commons.wikimedia.org/wiki/File:Congaree_River_Columbia_2023,_Blossom_Bridge,_Highway_US_321.jpg",
+    "Congaree River from Blossom Bridge"
+   ]
+  },
+  {
+   "id": "downtown-columbia",
+   "n": "Downtown Columbia",
+   "u": "columbia",
+   "s": "Richland School District One",
+   "c": "Richland County",
+   "r": "I-126, I-77 and Assembly Street",
+   "d": "Historic neighborhoods, Main Street, the Vista, USC, and the Soda City Market on Saturday mornings.",
+   "p": [
+    "Downtown Columbia puts the State House, the University of South Carolina, Main Street and the Vista within a few minutes of home. Historic neighborhoods like Shandon, Rosewood and Elmwood Park offer character homes on walkable streets.",
+    "Condos and lofts near Main Street and the Vista suit buyers who want to walk to dinner, games and shows."
+   ],
+   "h": [
+    "Soda City Market on Main Street every Saturday",
+    "Gamecock games and the University of South Carolina",
+    "Columbia Fireflies baseball at Segra Park",
+    "Restaurants and nightlife in the Vista and Five Points"
+   ],
+   "ph": [
+    "Farragutful",
+    "CC BY-SA 4.0",
+    "https://commons.wikimedia.org/wiki/File:2018_South_Carolina_State_House_(cropped).jpg",
+    "South Carolina State House"
+   ]
+  },
+  {
+   "id": "blythewood",
+   "n": "Blythewood",
+   "u": "blythewood",
+   "s": "Richland School District Two",
+   "c": "Richland and Fairfield counties",
+   "r": "I-77 and US-21",
+   "d": "Fast-growing north of Columbia, with newer neighborhoods, larger lots, and I-77 access.",
+   "p": [
+    "Blythewood has grown quickly while keeping its small-town character. Richland Two schools, newer neighborhoods and larger lots make it popular with families who want room to grow.",
+    "I-77 puts downtown Columbia and the Northeast's shopping within an easy drive."
+   ],
+   "h": [
+    "Doko Meadows Park and town events",
+    "The historic Hoffman House, now Town Hall",
+    "Richland School District Two",
+    "Quick I-77 commute to Columbia"
+   ],
+   "ph": [
+    "Eastward Gypsy",
+    "CC BY-SA 4.0",
+    "https://commons.wikimedia.org/wiki/File:George_P._Hoffman_House,_aka_Blythewood_Town_Hall.jpg",
+    "Hoffman House, Blythewood Town Hall"
+   ]
+  },
+  {
+   "id": "northeast-columbia",
+   "n": "Northeast Columbia",
+   "u": "columbia",
+   "s": "Richland School District Two",
+   "c": "Richland County",
+   "r": "I-20, I-77 and Two Notch Road",
+   "d": "Popular planned communities, the Sandhills shopping area, and a short drive to Fort Jackson.",
+   "p": [
+    "Northeast Columbia is known for popular planned communities, Richland Two schools, and everyday convenience. Shopping and dining around the Village at Sandhill are close by.",
+    "Its location near Fort Jackson makes it a natural choice for military families, and I'm glad to help with VA loans and relocation timing."
+   ],
+   "h": [
+    "Sesquicentennial State Park, called Sesqui by locals",
+    "The Village at Sandhill shopping and dining",
+    "Lake communities like Lake Carolina",
+    "Close to Fort Jackson"
+   ],
+   "ph": [
+    "Joey Glockner",
+    "CC BY-SA 3.0",
+    "https://commons.wikimedia.org/wiki/File:Sesquicentennial_State_Park.jpg",
+    "Sesquicentennial State Park"
+   ]
+  },
+  {
+   "id": "elgin",
+   "n": "Elgin",
+   "u": "elgin",
+   "s": "Kershaw County School District",
+   "c": "Kershaw County",
+   "r": "I-20 and US-1",
+   "d": "Small-town feel with room to spread out, just off I-20 east of Columbia.",
+   "p": [
+    "Elgin offers a true small-town feel with room to spread out. Larger lots, newer homes and country properties attract buyers who want space while staying close to Columbia.",
+    "With I-20 nearby, Northeast Columbia's shopping and Fort Jackson are a short drive away."
+   ],
+   "h": [
+    "Larger lots and country properties",
+    "White Pond and the area's natural spaces",
+    "Kershaw County schools",
+    "Easy I-20 access to Columbia and Camden"
+   ],
+   "ph": [
+    "Cryptohydrate",
+    "CC BY-SA 4.0",
+    "https://commons.wikimedia.org/wiki/File:White_Pond,_Elgin_SC.jpg",
+    "White Pond, Elgin"
+   ]
+  }
+ ],
+ "FAQ": {
+  "buy": [
+   [
+    "How much do I need for a down payment?",
+    "It depends on the loan. Some conventional loans allow as little as 3% down, FHA loans 3.5%, and VA and USDA loans can require nothing down for eligible buyers. A local lender can show you what fits, and I'm happy to introduce you to a few."
+   ],
+   [
+    "Should I get pre-approved before I start looking?",
+    "Yes. A pre-approval tells you your real budget and shows sellers you're ready, which matters when a good home gets several offers."
+   ],
+   [
+    "What does it cost to work with you as a buyer?",
+    "Before we tour homes, we'll sign a written buyer agreement that spells out my services and compensation. That compensation is negotiable, and in many sales it's paid wholly or partly by the seller. I'll walk you through every option up front."
+   ],
+   [
+    "What is the due diligence period?",
+    "Most South Carolina contracts give the buyer a due diligence period to inspect the home, review the survey and HOA documents, and confirm insurance. During that time you can negotiate repairs or end the contract under its terms. A due diligence fee is often paid to the seller, so we'll plan the length and terms together."
+   ],
+   [
+    "Do I need an attorney?",
+    "Yes. South Carolina requires a licensed attorney to handle residential closings. The buyer usually chooses the closing attorney, who searches title, prepares documents, and runs the closing."
+   ],
+   [
+    "How do I keep my property taxes down?",
+    "If the home will be your primary residence, apply for the 4% legal residence assessment with the county assessor. Owner-occupied homes are taxed at 4% of value instead of 6% and don't pay school operating taxes, which can save a lot every year."
+   ],
+   [
+    "How long does buying take?",
+    "Once your offer is accepted, a financed purchase often closes in about 30 to 45 days. A cash purchase can be faster."
+   ]
+  ],
+  "sell": [
+   [
+    "What is my home worth?",
+    "The best answer comes from recent sales of similar homes nearby, adjusted for your home's condition, updates and location. Request a free valuation above and I'll prepare one for you."
+   ],
+   [
+    "What should I do before listing?",
+    "Declutter, handle small repairs, freshen paint where it's needed, and boost curb appeal. I'll walk through your home with you and point out the few changes that pay off most."
+   ],
+   [
+    "How long will it take to sell?",
+    "It depends on price, condition and location. A well-priced, well-presented home sells fastest, and I'll show you recent days-on-market for homes like yours."
+   ],
+   [
+    "What does it cost to sell?",
+    "Typical costs include the listing commission (always negotiable), your attorney's fees, the deed recording fee, any agreed buyer concessions, and paying off your mortgage. I'll give you an estimated net sheet before you list."
+   ],
+   [
+    "Do I have to fix everything the inspection finds?",
+    "No. During the buyer's due diligence period, repairs are a negotiation. You can agree to fix items, offer a credit, or decline, and the buyer decides whether to move forward."
+   ],
+   [
+    "What do I have to disclose?",
+    "Most South Carolina sellers must give buyers a Residential Property Condition Disclosure Statement covering known issues with the home. When in doubt, disclose. It protects you."
+   ],
+   [
+    "Should I buy my next home first, or sell first?",
+    "Both can work. We'll look at your finances, the market, and options like a contingent offer or a later move-out date so you only move once."
+   ]
+  ]
+ }
+}
