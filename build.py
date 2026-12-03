@@ -40,13 +40,14 @@ HEADER = between("<header>", "</header>", inclusive=True)
 HEADER = HEADER.replace('href="#top"', 'href="/"')
 HEADER = re.sub(r'href="#(listings|areas|valuation|faq|about|contact)"', r'href="/#\1"', HEADER)
 HEADER = HEADER.replace('href="#blog"', 'href="/blog"')
-HEADER = HEADER.replace('<a href="/blog">Blog</a>', '<a href="/things-to-do">Things to do</a><a href="/blog">Blog</a>')
+HEADER = HEADER.replace('<a href="/blog">Blog</a>', '<a href="/things-to-do">Things to do</a><a href="/where-to-eat">Where to eat</a><a href="/blog">Blog</a>')
 dd = "".join(f'<a role="menuitem" href="/{a["id"]}">{e(a["n"])}</a>' for a in AREAS) + '<a role="menuitem" class="all" href="/#areas">All areas</a>'
 HEADER = HEADER.replace('<div class="dd-menu" id="ddmenu" role="menu"></div>', f'<div class="dd-menu" id="ddmenu" role="menu">{dd}</div>')
 HEADER = HEADER.replace('<a class="btn" href="/#contact">Contact Gregg</a>', '<a class="btn" href="/#contact">Contact Gregg</a><button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">☰ Menu</button>')
+HEADER = re.sub(r'(<a href="/#faq">)[^<]*(</a>)', r'\1Q&amp;A\2', HEADER, count=1)
 HEADER = HEADER.replace('<div class="links">', '<div class="links" id="navLinks">')
 FOOTER = between('<footer class="band">', "</footer>", inclusive=True).replace('<span id="yr"></span>', str(datetime.date.today().year))
-FOOTER = FOOTER.replace('<p>Listing information is deemed reliable but not guaranteed.</p>', '<p><a href="/things-to-do" style="color:#fff">Things to do</a> · <a href="/weather" style="color:#fff">Weather &amp; lake level</a> · <a href="/blog" style="color:#fff">Blog</a></p><p>Listing information is deemed reliable but not guaranteed.</p>')
+FOOTER = FOOTER.replace('<p>Listing information is deemed reliable but not guaranteed.</p>', '<p><a href="/things-to-do" style="color:#fff">Things to do</a> · <a href="/where-to-eat" style="color:#fff">Where to eat</a> · <a href="/weather" style="color:#fff">Weather &amp; lake level</a> · <a href="/blog" style="color:#fff">Blog</a></p><p>Listing information is deemed reliable but not guaranteed.</p>')
 
 SHARED_JS = """
 {const m=document.getElementById("menuBtn"),n=document.querySelector(".nav");if(m)m.addEventListener("click",()=>{const o=n.classList.toggle("open");m.setAttribute("aria-expanded",o)});
@@ -140,6 +141,7 @@ urls.append(page("", "Gregg Johnson Real Estate | Columbia, Lexington & Lake Mur
     home, script=HOME_JS, ld=agent_ld))
 
 # ---------- area pages ----------
+DMAP = {"lexington":"lexington","irmo":"irmo","chapin":"chapin","lake-murray":"irmo","west-columbia":"westcola","cayce":"westcola","downtown-columbia":"downtown","blythewood":"blythewood","northeast-columbia":"blythewood","elgin":"blythewood"}
 for a in AREAS:
     others = "".join(f'<a href="/{x["id"]}">{e(x["n"])}</a>' for x in AREAS if x is not a)
     cc = "" if a["ph"][1] == "CC0" else ", cropped"
@@ -152,6 +154,7 @@ for a in AREAS:
 <aside class="facts-box"><h3>Quick facts</h3><dl><dt>County</dt><dd>{e(a['c'])}</dd><dt>Public schools</dt><dd>{e(a['s'])}</dd><dt>Getting around</dt><dd>{e(a['r'])}</dd></dl>
 <a class="btn" href="{CBH}{a['u']}/" target="_blank" rel="noopener" style="width:100%">Homes for sale in {e(a['n'])}</a>
 <a class="btn ghost" href="/?ask={urllib.parse.quote(a['n'])}#contact" style="width:100%;margin-top:10px">Ask Gregg about {e(a['n'])}</a>
+<a class="btn ghost" href="/where-to-eat#{DMAP.get(a['id'],'downtown')}" style="width:100%;margin-top:10px">Where to eat nearby</a>
 <p class="note">School assignments depend on the exact address. Always confirm with the district.</p></aside>
 </div></section>
 <section class="band faq"><div class="wrap"><h3>Explore other areas</h3><div class="others">{others}</div></div></section>
@@ -224,7 +227,7 @@ body = f"""{EXTRA_CSS}<main>
 <span class="rule"></span><h1>Things to do in Columbia and the Midlands</h1>
 <p class="lede">Upcoming events, local favorites and the weather, from someone who lives here. Updated every week. Last updated {upd}.</p>
 <div class="wx-strip" id="wxStrip" aria-live="polite"><p class="note">Loading the Columbia forecast…</p></div>
-<p class="note"><a href="/weather">Full forecast and Lake Murray water level →</a></p>
+<p class="note"><a href="/weather">Full forecast and Lake Murray water level →</a> · <a href="/where-to-eat">Where to eat and nightlife →</a></p>
 </div></section>
 <section class="band" style="padding-top:0"><div class="wrap">
 <h2>Upcoming events</h2>
@@ -278,6 +281,40 @@ body = f"""{EXTRA_CSS}<main>
 urls.append(page("weather", "Columbia SC & Lake Murray Weather Forecast and Lake Level | Gregg Johnson",
     "Live 7-day forecasts for Columbia and Lake Murray, SC from the National Weather Service, plus Lake Murray water level and drawdown information.",
     body, script=WXP_JS))
+
+
+# ---------- where to eat ----------
+DN = json.load(open(os.path.join(here, "dining.json"), encoding="utf-8"))
+def gmap(q): return "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote_plus(q)
+def dcard(x, night=False):
+    meal = "" if night else f'<span class="meal">{e(x["m"])}</span>'
+    return f'<div class="fav"><h3>{e(x["t"])}</h3><small>{e(x["k"])}</small>{meal}<p>{e(x["d"])}</p><a href="{gmap(x["q"])}" target="_blank" rel="noopener">Directions &amp; hours on Google →</a></div>'
+jump = "".join(f'<a href="#{g["id"]}">{e(g["n"].split(" and ")[0].split(",")[0])}</a>' for g in DN["areas"]) + '<a href="#nightlife">Nightlife</a>'
+groups = "".join(f'<section class="band dgroup" id="{g["id"]}"><div class="wrap"><h2>{e(g["n"])}</h2><p class="note" style="margin-top:4px">Handy if you\'re looking at homes in {e(g["near"])}.</p><div class="favs">{"".join(dcard(x) for x in g["items"])}</div></div></section>' for g in DN["areas"])
+night = "".join(dcard(x, True) for x in DN["nightlife"])
+dupd = datetime.date.fromisoformat(DN["updated"]).strftime("%B %-d, %Y")
+DCSS = """<style>.jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.jump a{border:1px solid var(--line);background:var(--panel);padding:8px 14px;font-size:15px;text-decoration:none;color:var(--ink)}.jump a:hover{border-color:var(--gold)}
+.meal{display:inline-block;margin-left:8px;font-size:13px;color:var(--mute)}.dgroup{padding-top:10px;padding-bottom:10px}.dgroup .favs{margin-top:18px}html{scroll-padding-top:90px}</style>"""
+body = f"""{EXTRA_CSS}{DCSS}<main>
+<section class="band"><div class="wrap">
+<span class="rule"></span><h1>In town viewing a home? Here's where to eat.</h1>
+<p class="lede">Lunch and dinner spots close to the homes you're touring, plus a few places for a night out. These are local favorites I'm happy to send clients to. Tap any spot for directions, hours and reviews on Google Maps.</p>
+<nav class="jump" aria-label="Jump to an area">{jump}</nav>
+</div></section>
+{groups}
+<section class="band faq" id="nightlife"><div class="wrap">
+<span class="rule"></span><h2>Nightlife</h2>
+<p class="lede">Rooftops, wine bars and late-night fun, mostly around Main Street and the Vista in downtown Columbia.</p>
+<div class="favs">{night}</div>
+</div></section>
+<section class="band"><div class="wrap"><p class="note">Hours, menus and ownership change. Please check Google or call ahead before you go. List last updated {dupd}. Gregg isn't paid by any of these businesses.</p></div></section>
+<section class="band contact"><div class="wrap"><h2>Want a tour of the neighborhood, too?</h2><p class="lede">I'll show you the homes and the places nearby that make an area feel like home.</p><div class="row" style="margin-top:18px"><a class="btn" href="/#areas" style="background:var(--gold);color:var(--navy);border-color:var(--gold)">Explore areas</a><a class="btn ghost" href="/#contact" style="color:#fff">Contact Gregg</a></div></div></section>
+</main>"""
+allspots = [x for g in DN["areas"] for x in g["items"]] + DN["nightlife"]
+ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Restaurants and nightlife near homes for sale in Columbia, SC", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": x["t"], "url": gmap(x["q"])} for i, x in enumerate(allspots)]}
+urls.append(page("where-to-eat", "Where to Eat Near Columbia SC Homes | Restaurants & Nightlife | Gregg Johnson",
+    "In town viewing homes in Columbia, Irmo, Chapin, Lexington, West Columbia or Blythewood, SC? Local lunch, dinner and nightlife picks from REALTOR® Gregg Johnson.",
+    body, ld=ld))
 
 # ---------- sitemap + robots + 404 ----------
 today = datetime.date.today().isoformat()
