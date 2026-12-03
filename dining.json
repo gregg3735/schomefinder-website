@@ -1,57 +1,307 @@
 {
-"updated": "2026-12-03",
-"areas": [
- {"id":"downtown","n":"Downtown Columbia, Main Street and the Vista","near":"Downtown Columbia, Five Points, Rosewood, Shandon","items":[
-  {"t":"Motor Supply Co. Bistro","k":"Farm-to-table","m":"Lunch & dinner","d":"A downtown classic in a historic building, with a menu that changes with what's in season.","q":"Motor Supply Co. Bistro, 920 Gervais St, Columbia, SC"},
-  {"t":"Market on Main","k":"American","m":"Lunch & dinner","d":"A lively spot a block from the State House. An easy pick for a group.","q":"Market on Main, Main St, Columbia, SC"},
-  {"t":"Bourbon","k":"Cajun and Creole","m":"Dinner","d":"Creole cooking and one of the biggest whiskey lists in the Midlands, steps from the State House.","q":"Bourbon, 1310 Main St, Columbia, SC"},
-  {"t":"Smoked","k":"Smoked meats and raw bar","m":"Dinner","d":"A beautifully restored Main Street building with smoked meats, oysters and a small brewery.","q":"Smoked, 1643 Main St, Columbia, SC"},
-  {"t":"Halls Chophouse","k":"Steakhouse","m":"Dinner","d":"Classic steakhouse dining with Southern hospitality. Great for celebrating a signed contract.","q":"Halls Chophouse, 1221 Main St, Columbia, SC"},
-  {"t":"The War Mouth","k":"Southern","m":"Dinner","d":"Hearty, polished Southern cooking in the Vista. A favorite before a game or show.","q":"The War Mouth, Columbia, SC"}
- ]},
- {"id":"irmo","n":"Irmo and the Lake Murray Dam","near":"Irmo, Harbison, the Irmo side of Lake Murray","items":[
-  {"t":"The Bistro","k":"Modern American, Southern flair","m":"Lunch & dinner","d":"A local favorite on Lake Murray Boulevard with a big patio and live music on Saturdays.","q":"The Bistro, 1085 Lake Murray Blvd, Irmo, SC"},
-  {"t":"Liberty Tap Room & Grill (Liberty on the Lake)","k":"American","m":"Lunch & dinner","d":"Burgers, steaks and seafood with a view of the lake. A good stop after touring lake homes.","q":"Liberty Tap Room & Grill, Lake Murray Blvd, Irmo, SC"},
-  {"t":"George Roberts","k":"American","m":"Dinner","d":"A newer, highly rated spot that locals call a hidden gem for date night.","q":"George Roberts restaurant, Irmo, SC"},
-  {"t":"Luzianna Purchase","k":"Cajun and Creole","m":"Lunch & dinner","d":"Louisiana flavors in Irmo: gumbo, po' boys and more.","q":"Luzianna Purchase, Irmo, SC"},
-  {"t":"Tavern on 6","k":"American","m":"Dinner","d":"A comfortable neighborhood tavern with quality food near Lake Murray.","q":"Tavern on 6, Irmo, SC"},
-  {"t":"Lizard's Thicket","k":"Southern home cooking","m":"Breakfast & lunch","d":"A Midlands institution for country cooking: fried chicken, vegetables and sweet tea.","q":"Lizard's Thicket, Irmo, SC"}
- ]},
- {"id":"chapin","n":"Chapin and the north side of the lake","near":"Chapin, Lake Murray north shore","items":[
-  {"t":"Chophouse of Chapin","k":"Steakhouse","m":"Dinner","d":"Aged steaks, a big spirits list and an in-house sommelier, across from Chapin High School.","q":"Chophouse of Chapin, 105 Ellett Rd, Chapin, SC"},
-  {"t":"Higher Ground Char House","k":"Burgers","m":"Lunch & dinner","d":"Family-owned and casual, with creative burgers. It's where Chapin locals eat.","q":"Higher Ground Char House, 211 Chapin Rd, Chapin, SC"},
-  {"t":"Farm Boy's Barbecue","k":"Barbecue","m":"Lunch & dinner","d":"South Carolina barbecue with hash, ribs and banana pudding.","q":"Farm Boy's Barbecue, 525 Columbia Ave, Chapin, SC"},
-  {"t":"Rusty Anchor Restaurant","k":"Waterfront","m":"Lunch & dinner","d":"Eat right on the water. You can even arrive by boat.","q":"Rusty Anchor Restaurant, Chapin, SC"}
- ]},
- {"id":"lexington","n":"Lexington","near":"Lexington, Red Bank, Gilbert","items":[
-  {"t":"Libby's of Lexington","k":"American","m":"Lunch & dinner","d":"A local favorite known for great burgers and pizza.","q":"Libby's of Lexington, Lexington, SC"},
-  {"t":"Old Mill Brewpub","k":"Brewpub","m":"Lunch & dinner","d":"Casual food and house beer at Lexington's restored Old Mill.","q":"Old Mill Brewpub, 711 E Main St, Lexington, SC"},
-  {"t":"Hudson's Smokehouse BBQ","k":"Barbecue","m":"Lunch & dinner","d":"A big, popular barbecue spread. Bring an appetite.","q":"Hudson's Smokehouse BBQ, Lexington, SC"},
-  {"t":"Flight Deck Restaurant","k":"American","m":"Lunch & dinner","d":"Comfort food in an aviation-themed dining room. Fun with kids.","q":"Flight Deck Restaurant, Lexington, SC"},
-  {"t":"Private Property","k":"Upscale casual","m":"Dinner","d":"One of Lexington's top-rated dinner spots.","q":"Private Property restaurant, Lexington, SC"},
-  {"t":"Momma Rabbit's Nibbles and Sips","k":"Café and brunch","m":"Breakfast & lunch","d":"A cheerful café for brunch between showings.","q":"Momma Rabbit's Nibbles and Sips, Lexington, SC"}
- ]},
- {"id":"westcola","n":"West Columbia and Cayce","near":"West Columbia, Cayce, Columbia Metropolitan Airport","items":[
-  {"t":"Terra","k":"New American","m":"Dinner","d":"Thoughtful, seasonal cooking on State Street, minutes from downtown.","q":"Terra, 100 State St, West Columbia, SC"},
-  {"t":"Black Rooster","k":"Rooftop dining","m":"Dinner","d":"Rooftop views of the Congaree River and the Columbia skyline. Great on a nice evening.","q":"Black Rooster, West Columbia, SC"},
-  {"t":"DeLucca's Italian Grill","k":"Italian","m":"Lunch & dinner","d":"Family-owned Italian with generous plates, a West Columbia favorite for years.","q":"DeLucca's Italian Grill, West Columbia, SC"},
-  {"t":"Hite's Bar-B-Que","k":"Barbecue","m":"Lunch","d":"Old-school South Carolina barbecue. Check hours before you go.","q":"Hite's Bar-B-Que, West Columbia, SC"}
- ]},
- {"id":"blythewood","n":"Blythewood and Northeast Columbia","near":"Blythewood, Northeast Columbia, Lake Carolina","items":[
-  {"t":"Doko Smoke Barbeque","k":"Barbecue","m":"Lunch & dinner","d":"Highly rated barbecue on Blythewood's Main Street.","q":"Doko Smoke Barbeque, 408 Main St, Blythewood, SC"},
-  {"t":"Chubby's Burgers & Brewhouse","k":"Burgers","m":"Lunch & dinner","d":"Smash burgers, hand-cut fries and local beer.","q":"Chubby's Burgers & Brewhouse, 420 McNulty St, Blythewood, SC"},
-  {"t":"Olde Town Hall Restaurant & Pub","k":"Pub","m":"Lunch & dinner","d":"A relaxed pub in the heart of Blythewood.","q":"Olde Town Hall Restaurant & Pub, Blythewood, SC"},
-  {"t":"Blythewood Wings & Pub","k":"Wings and pub food","m":"Lunch & dinner","d":"A friendly local hangout for wings, catfish and the game.","q":"Blythewood Wings & Pub, Blythewood, SC"}
- ]}
-],
-"nightlife": [
- {"t":"Lula Drake Wine Parlour","k":"Wine bar","d":"A James Beard Award winner for hospitality, with a cozy, candlelit room on Main Street.","q":"Lula Drake Wine Parlour, 1635 Main St, Columbia, SC"},
- {"t":"Hendrix","k":"Rooftop bar","d":"A third-floor rooftop overlooking Main Street, with cocktails and small plates.","q":"Hendrix, 1649 Main St, Columbia, SC"},
- {"t":"Moxy rooftop","k":"Rooftop bar","d":"Columbia's newest rooftop, with views across to the State House.","q":"Moxy Columbia Downtown, Columbia, SC"},
- {"t":"Rooftop Lounge at the Sheraton","k":"Rooftop bar","d":"Panoramic downtown views and creative cocktails.","q":"Sheraton Columbia Downtown Hotel, Columbia, SC"},
- {"t":"Art Bar","k":"Bar and dancing","d":"A quirky Vista institution with music and dancing late into the night.","q":"Art Bar, Gervais St, Columbia, SC"},
- {"t":"Transmission Arcade","k":"Arcade bar","d":"Classic arcade games and pinball with drinks on Main Street.","q":"Transmission Arcade, Main St, Columbia, SC"},
- {"t":"Savage Craft Ale Works","k":"Brewery","d":"Local craft beer, a casual rooftop and one of the city's best burgers.","q":"Savage Craft Ale Works, Columbia, SC"},
- {"t":"Craft and Draft","k":"Craft beer bar","d":"A huge rotating beer selection in a laid-back setting.","q":"Craft And Draft, Irmo, SC"}
-]
+ "updated": "2026-12-03",
+ "areas": [
+  {
+   "id": "downtown",
+   "n": "Downtown Columbia, Main Street and the Vista",
+   "near": "Downtown Columbia, Five Points, Rosewood, Shandon",
+   "items": [
+    {
+     "t": "Motor Supply Co. Bistro",
+     "k": "Farm-to-table",
+     "m": "Lunch & dinner",
+     "d": "A downtown classic in a historic building, with a menu that changes with what's in season.",
+     "q": "Motor Supply Co. Bistro, 920 Gervais St, Columbia, SC"
+    },
+    {
+     "t": "Market on Main",
+     "k": "American",
+     "m": "Lunch & dinner",
+     "d": "A lively spot a block from the State House. An easy pick for a group.",
+     "q": "Market on Main, Main St, Columbia, SC"
+    },
+    {
+     "t": "Bourbon",
+     "k": "Cajun and Creole",
+     "m": "Dinner",
+     "d": "Creole cooking and one of the biggest whiskey lists in the Midlands, steps from the State House.",
+     "q": "Bourbon, 1310 Main St, Columbia, SC"
+    },
+    {
+     "t": "Smoked",
+     "k": "Smoked meats and raw bar",
+     "m": "Dinner",
+     "d": "A beautifully restored Main Street building with smoked meats, oysters and a small brewery.",
+     "q": "Smoked, 1643 Main St, Columbia, SC"
+    },
+    {
+     "t": "Halls Chophouse",
+     "k": "Steakhouse",
+     "m": "Dinner",
+     "d": "Classic steakhouse dining with Southern hospitality. Great for celebrating a signed contract.",
+     "q": "Halls Chophouse, 1221 Main St, Columbia, SC"
+    },
+    {
+     "t": "The War Mouth",
+     "k": "Southern",
+     "m": "Dinner",
+     "d": "Hearty, polished Southern cooking in the Vista. A favorite before a game or show.",
+     "q": "The War Mouth, Columbia, SC"
+    }
+   ]
+  },
+  {
+   "id": "irmo",
+   "n": "Irmo and the Lake Murray Dam",
+   "near": "Irmo, Harbison, the Irmo side of Lake Murray",
+   "items": [
+    {
+     "t": "The Bistro",
+     "k": "Modern American, Southern flair",
+     "m": "Lunch & dinner",
+     "d": "A local favorite on Lake Murray Boulevard with a big patio and live music on Saturdays.",
+     "q": "The Bistro, 1085 Lake Murray Blvd, Irmo, SC"
+    },
+    {
+     "t": "Liberty Tap Room & Grill (Liberty on the Lake)",
+     "k": "American",
+     "m": "Lunch & dinner",
+     "d": "Burgers, steaks and seafood with a view of the lake. A good stop after touring lake homes.",
+     "q": "Liberty Tap Room & Grill, Lake Murray Blvd, Irmo, SC"
+    },
+    {
+     "t": "Luzianna Purchase",
+     "k": "Cajun and Creole",
+     "m": "Lunch & dinner",
+     "d": "Louisiana flavors in Irmo: gumbo, po' boys and more.",
+     "q": "Luzianna Purchase, Irmo, SC"
+    },
+    {
+     "t": "Tavern on 6",
+     "k": "American",
+     "m": "Dinner",
+     "d": "A comfortable neighborhood tavern with quality food near Lake Murray.",
+     "q": "Tavern on 6, Irmo, SC"
+    },
+    {
+     "t": "Lizard's Thicket",
+     "k": "Southern home cooking",
+     "m": "Breakfast & lunch",
+     "d": "A Midlands institution for country cooking: fried chicken, vegetables and sweet tea.",
+     "q": "Lizard's Thicket, Irmo, SC"
+    }
+   ]
+  },
+  {
+   "id": "chapin",
+   "n": "Chapin and the north side of the lake",
+   "near": "Chapin, Lake Murray north shore",
+   "items": [
+    {
+     "t": "Chophouse of Chapin",
+     "k": "Steakhouse",
+     "m": "Dinner",
+     "d": "Aged steaks, a big spirits list and an in-house sommelier, across from Chapin High School.",
+     "q": "Chophouse of Chapin, 105 Ellett Rd, Chapin, SC"
+    },
+    {
+     "t": "Higher Ground Char House",
+     "k": "Burgers",
+     "m": "Lunch & dinner",
+     "d": "Family-owned and casual, with creative burgers. It's where Chapin locals eat.",
+     "q": "Higher Ground Char House, 211 Chapin Rd, Chapin, SC"
+    },
+    {
+     "t": "Farm Boy's Barbecue",
+     "k": "Barbecue",
+     "m": "Lunch & dinner",
+     "d": "South Carolina barbecue with hash, ribs and banana pudding.",
+     "q": "Farm Boy's Barbecue, 525 Columbia Ave, Chapin, SC"
+    },
+    {
+     "t": "Rusty Anchor Restaurant",
+     "k": "Waterfront",
+     "m": "Lunch & dinner",
+     "d": "Eat right on the water. You can even arrive by boat.",
+     "q": "Rusty Anchor Restaurant, Chapin, SC"
+    }
+   ]
+  },
+  {
+   "id": "lexington",
+   "n": "Lexington",
+   "near": "Lexington, Red Bank, Gilbert",
+   "items": [
+    {
+     "t": "Libby's of Lexington",
+     "k": "American",
+     "m": "Lunch & dinner",
+     "d": "A local favorite known for great burgers and pizza.",
+     "q": "Libby's of Lexington, Lexington, SC"
+    },
+    {
+     "t": "Old Mill Brewpub",
+     "k": "Brewpub",
+     "m": "Lunch & dinner",
+     "d": "Casual food and house beer at Lexington's restored Old Mill.",
+     "q": "Old Mill Brewpub, 711 E Main St, Lexington, SC"
+    },
+    {
+     "t": "Hudson's Smokehouse BBQ",
+     "k": "Barbecue",
+     "m": "Lunch & dinner",
+     "d": "A big, popular barbecue spread. Bring an appetite.",
+     "q": "Hudson's Smokehouse BBQ, Lexington, SC"
+    },
+    {
+     "t": "Flight Deck Restaurant",
+     "k": "American",
+     "m": "Lunch & dinner",
+     "d": "Comfort food in an aviation-themed dining room. Fun with kids.",
+     "q": "Flight Deck Restaurant, Lexington, SC"
+    },
+    {
+     "t": "Private Property",
+     "k": "Upscale casual",
+     "m": "Dinner",
+     "d": "One of Lexington's top-rated dinner spots.",
+     "q": "Private Property restaurant, Lexington, SC"
+    },
+    {
+     "t": "Momma Rabbit's Nibbles and Sips",
+     "k": "Café and brunch",
+     "m": "Breakfast & lunch",
+     "d": "A cheerful café for brunch between showings.",
+     "q": "Momma Rabbit's Nibbles and Sips, Lexington, SC"
+    }
+   ]
+  },
+  {
+   "id": "westcola",
+   "n": "West Columbia and Cayce",
+   "near": "West Columbia, Cayce, Columbia Metropolitan Airport",
+   "items": [
+    {
+     "t": "Terra",
+     "k": "New American",
+     "m": "Dinner",
+     "d": "Thoughtful, seasonal cooking on State Street, minutes from downtown.",
+     "q": "Terra, 100 State St, West Columbia, SC"
+    },
+    {
+     "t": "George Roberts",
+     "k": "American",
+     "m": "Dinner",
+     "d": "A newer, highly rated Cayce spot that locals call a hidden gem for date night.",
+     "q": "George Roberts restaurant, Cayce, SC"
+    },
+    {
+     "t": "Black Rooster",
+     "k": "Rooftop dining",
+     "m": "Dinner",
+     "d": "Rooftop views of the Congaree River and the Columbia skyline. Great on a nice evening.",
+     "q": "Black Rooster, West Columbia, SC"
+    },
+    {
+     "t": "DeLucca's Italian Grill",
+     "k": "Italian",
+     "m": "Lunch & dinner",
+     "d": "Family-owned Italian with generous plates, a West Columbia favorite for years.",
+     "q": "DeLucca's Italian Grill, West Columbia, SC"
+    },
+    {
+     "t": "Hite's Bar-B-Que",
+     "k": "Barbecue",
+     "m": "Lunch",
+     "d": "Old-school South Carolina barbecue. Check hours before you go.",
+     "q": "Hite's Bar-B-Que, West Columbia, SC"
+    }
+   ]
+  },
+  {
+   "id": "blythewood",
+   "n": "Blythewood and Northeast Columbia",
+   "near": "Blythewood, Northeast Columbia, Lake Carolina",
+   "items": [
+    {
+     "t": "Doko Smoke Barbeque",
+     "k": "Barbecue",
+     "m": "Lunch & dinner",
+     "d": "Highly rated barbecue on Blythewood's Main Street.",
+     "q": "Doko Smoke Barbeque, 408 Main St, Blythewood, SC"
+    },
+    {
+     "t": "Chubby's Burgers & Brewhouse",
+     "k": "Burgers",
+     "m": "Lunch & dinner",
+     "d": "Smash burgers, hand-cut fries and local beer.",
+     "q": "Chubby's Burgers & Brewhouse, 420 McNulty St, Blythewood, SC"
+    },
+    {
+     "t": "Olde Town Hall Restaurant & Pub",
+     "k": "Pub",
+     "m": "Lunch & dinner",
+     "d": "A relaxed pub in the heart of Blythewood.",
+     "q": "Olde Town Hall Restaurant & Pub, Blythewood, SC"
+    },
+    {
+     "t": "Blythewood Wings & Pub",
+     "k": "Wings and pub food",
+     "m": "Lunch & dinner",
+     "d": "A friendly local hangout for wings, catfish and the game.",
+     "q": "Blythewood Wings & Pub, Blythewood, SC"
+    }
+   ]
+  }
+ ],
+ "nightlife": [
+  {
+   "t": "Lula Drake Wine Parlour",
+   "k": "Wine bar",
+   "d": "A James Beard Award winner for hospitality, with a cozy, candlelit room on Main Street.",
+   "q": "Lula Drake Wine Parlour, 1635 Main St, Columbia, SC"
+  },
+  {
+   "t": "Hendrix",
+   "k": "Rooftop bar",
+   "d": "A third-floor rooftop overlooking Main Street, with cocktails and small plates.",
+   "q": "Hendrix, 1649 Main St, Columbia, SC"
+  },
+  {
+   "t": "Moxy rooftop",
+   "k": "Rooftop bar",
+   "d": "Columbia's newest rooftop, with views across to the State House.",
+   "q": "Moxy Columbia Downtown, Columbia, SC"
+  },
+  {
+   "t": "Rooftop Lounge at the Sheraton",
+   "k": "Rooftop bar",
+   "d": "Panoramic downtown views and creative cocktails.",
+   "q": "Sheraton Columbia Downtown Hotel, Columbia, SC"
+  },
+  {
+   "t": "Art Bar",
+   "k": "Bar and dancing",
+   "d": "A quirky Vista institution with music and dancing late into the night.",
+   "q": "Art Bar, Gervais St, Columbia, SC"
+  },
+  {
+   "t": "Transmission Arcade",
+   "k": "Arcade bar",
+   "d": "Classic arcade games and pinball with drinks on Main Street.",
+   "q": "Transmission Arcade, Main St, Columbia, SC"
+  },
+  {
+   "t": "Savage Craft Ale Works",
+   "k": "Brewery",
+   "d": "Local craft beer, a casual rooftop and one of the city's best burgers.",
+   "q": "Savage Craft Ale Works, Columbia, SC"
+  },
+  {
+   "t": "Craft and Draft",
+   "k": "Craft beer bar",
+   "d": "A huge rotating beer selection in a laid-back setting.",
+   "q": "Craft And Draft, Irmo, SC"
+  }
+ ]
 }
