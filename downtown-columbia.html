@@ -290,18 +290,33 @@ details{background:var(--ivory)}
 @media(max-width:560px){.frow{grid-template-columns:minmax(0,1fr)}.cbtns .btn{flex:1 1 calc(50% - 6px);padding:0 10px}.cbtns .btn:last-child{flex-basis:100%}.hero .row .btn{flex:1 1 100%}.meet-photo{max-width:230px}header .logo small{font-size:9.5px;letter-spacing:.03em}header .logo b{font-size:18px}header .mono{width:36px;height:36px;font-size:18px}header .logo{gap:9px}header .menu-btn{padding:0 10px}}
 .hero-xp{letter-spacing:.08em}
 
+.logo .lg-full{height:56px;width:auto;display:block}
+.logo .lg-mono{display:none;height:34px;width:auto}
+header .logo .lt{border-left:1px solid rgba(198,165,104,.5);padding-left:14px}
+header .logo .lg-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+header .logo small{line-height:1.5}
+.sig{display:block;border:0;height:auto;width:min(232px,60%);max-width:none;margin:10px 0 2px;place-items:initial}
+.meet-photo{padding:10px}
+.flogo{height:90px;width:auto;flex:none}
+@media(max-width:1500px){header .logo .lt{display:none}}
+@media(max-width:1180px){.links{display:none}}
+@media(min-width:761px){header .nav>.btn{display:inline-flex}}
+.links{gap:22px}
+@media(max-width:560px){.logo .lg-full{display:none}.logo .lg-mono{display:block}header .logo .lt{display:block;border:0;padding-left:0}header .logo .lg-name{position:static;width:auto;height:auto;clip:auto;display:block;font-size:18px}.lg-br{display:none}.fbrand{flex-direction:column}}
+header .dd-menu .all{border-top-color:#333}
+
 .callbar{display:none}
 @media(max-width:760px){.callbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--navy);border-top:2px solid var(--gold);padding-bottom:env(safe-area-inset-bottom)}.callbar a{color:#fff;text-decoration:none;text-align:center;padding:13px 4px;font:600 15px Inter,sans-serif}.callbar a+a{border-left:1px solid rgba(255,255,255,.18)}body{padding-bottom:52px}}
 
 .menu-btn{display:none;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:inherit;font:500 15px Inter,sans-serif;border-radius:2px;cursor:pointer}
-@media(max-width:760px){.menu-btn{display:inline-flex;align-items:center}.nav .btn{display:none}.nav.open .links{display:flex;flex-direction:column;gap:0;width:100%;order:3;border-top:1px solid var(--line);padding-top:6px}.nav.open .links>a,.nav.open .dd-btn{padding:12px 0}.nav.open .dd{display:block}.nav.open .dd-menu{display:block;position:static;box-shadow:none;border:0;padding:0 0 6px 12px;min-width:0}.nav.open .dd-menu a{padding:8px 0}}
+@media(max-width:1180px){.menu-btn{display:inline-flex;align-items:center}.nav .btn{display:none}.nav.open .links{display:flex;flex-direction:column;gap:0;width:100%;order:3;border-top:1px solid var(--line);padding-top:6px}.nav.open .links>a,.nav.open .dd-btn{padding:12px 0}.nav.open .dd{display:block}.nav.open .dd-menu{display:block;position:static;box-shadow:none;border:0;padding:0 0 6px 12px;min-width:0}.nav.open .dd-menu a{padding:8px 0}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Downtown Columbia, SC homes and real estate", "about": {"@type": "Place", "name": "Downtown Columbia, South Carolina"}, "provider": {"@type": "RealEstateAgent", "name": "Gregg Johnson Real Estate", "telephone": "+1-803-730-6633", "url": "https://schomefinder.com/"}}</script>
 </head>
 <body>
 <header>
   <nav class="nav" aria-label="Main">
-    <a class="logo" href="/" aria-label="Gregg Johnson, REALTOR®, Coldwell Banker Realty"><span class="mono" aria-hidden="true">GJ</span><span class="lt"><b>Gregg Johnson</b><small>REALTOR® · Coldwell Banker Realty</small></span></a>
+    <a class="logo" href="/" aria-label="Gregg Johnson, REALTOR®, Coldwell Banker Realty — home"><img class="lg-full" src="/logo-header.webp" alt="" width="155" height="64"><img class="lg-mono" src="/logo-mono.webp" alt="" width="78" height="38"><span class="lt"><b class="lg-name">Gregg Johnson</b><small>REALTOR® · Coldwell Banker Realty</small></span></a>
     <div class="links" id="navLinks">
       <a href="/#listings">Listings</a><div class="dd"><a href="/#areas" class="dd-btn" aria-haspopup="true">Areas <span aria-hidden="true">▾</span></a><div class="dd-menu" id="ddmenu" role="menu"><a role="menuitem" href="/lexington">Lexington</a><a role="menuitem" href="/irmo">Irmo</a><a role="menuitem" href="/chapin">Chapin</a><a role="menuitem" href="/lake-murray">Lake Murray</a><a role="menuitem" href="/west-columbia">West Columbia</a><a role="menuitem" href="/cayce">Cayce</a><a role="menuitem" href="/downtown-columbia">Downtown Columbia</a><a role="menuitem" href="/blythewood">Blythewood</a><a role="menuitem" href="/northeast-columbia">Northeast Columbia</a><a role="menuitem" href="/elgin">Elgin</a><a role="menuitem" class="all" href="/#areas">All areas</a></div></div><a href="/#valuation">Home value</a><a href="/#faq">Q&amp;A</a><a href="/things-to-do">Things to do</a><a href="/where-to-eat">Where to eat</a><a href="/blog">Blog</a><a href="/gregg-johnson">About</a><a href="/#contact">Contact</a>
     </div>
@@ -325,7 +340,7 @@ details{background:var(--ivory)}
 </main>
 <footer class="band">
   <div class="wrap">
-    <div class="fbrand"><span class="mono" aria-hidden="true">GJ</span><div><p class="fname">Gregg Johnson <span>| REALTOR®</span></p><p>Coldwell Banker Realty · Irmo &amp; Lake Murray office</p><p>7464 Woodrow Street, Irmo, SC 29063</p><p>SC license #42199 · Equal Housing Opportunity</p></div></div>
+    <div class="fbrand"><img class="flogo" src="/logo-full.webp" alt="Gregg Johnson, REALTOR®" width="185" height="90" loading="lazy"><div><p class="fname">Gregg Johnson <span>| REALTOR®</span></p><p>Coldwell Banker Realty · Irmo &amp; Lake Murray office</p><p>7464 Woodrow Street, Irmo, SC 29063</p><p>SC license #42199 · Equal Housing Opportunity</p></div></div>
     <div class="fcontact"><p>Cell: <a href="tel:+18037306633">803-730-6633</a></p><p>Office: <a href="tel:+18037322200">803-732-2200</a></p><p>Email: <a href="mailto:gregg.johnson@cbrealty.com">Gregg.Johnson@cbrealty.com</a></p><p><a href="https://schomefinder.com/">SCHomeFinder.com</a></p></div>
     <div><p><a href="/gregg-johnson" style="color:#fff">About Gregg Johnson</a> · <a href="/things-to-do" style="color:#fff">Things to do</a> · <a href="/where-to-eat" style="color:#fff">Where to eat</a> · <a href="/mortgage-calculator" style="color:#fff">Mortgage calculator</a> · <a href="/lender" style="color:#fff">Speak with a lender</a> · <a href="/weather" style="color:#fff">Weather &amp; lake level</a> · <a href="/blog" style="color:#fff">Blog</a></p><p>Listing information is deemed reliable but not guaranteed.</p><p>© 2026 Gregg Johnson. All rights reserved.</p></div>
   </div>

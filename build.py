@@ -34,7 +34,7 @@ CSS = between("<style>", "</style>") + """
 @media(max-width:760px){.callbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--navy);border-top:2px solid var(--gold);padding-bottom:env(safe-area-inset-bottom)}.callbar a{color:#fff;text-decoration:none;text-align:center;padding:13px 4px;font:600 15px Inter,sans-serif}.callbar a+a{border-left:1px solid rgba(255,255,255,.18)}body{padding-bottom:52px}}
 
 .menu-btn{display:none;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:inherit;font:500 15px Inter,sans-serif;border-radius:2px;cursor:pointer}
-@media(max-width:760px){.menu-btn{display:inline-flex;align-items:center}.nav .btn{display:none}.nav.open .links{display:flex;flex-direction:column;gap:0;width:100%;order:3;border-top:1px solid var(--line);padding-top:6px}.nav.open .links>a,.nav.open .dd-btn{padding:12px 0}.nav.open .dd{display:block}.nav.open .dd-menu{display:block;position:static;box-shadow:none;border:0;padding:0 0 6px 12px;min-width:0}.nav.open .dd-menu a{padding:8px 0}}
+@media(max-width:1180px){.menu-btn{display:inline-flex;align-items:center}.nav .btn{display:none}.nav.open .links{display:flex;flex-direction:column;gap:0;width:100%;order:3;border-top:1px solid var(--line);padding-top:6px}.nav.open .links>a,.nav.open .dd-btn{padding:12px 0}.nav.open .dd{display:block}.nav.open .dd-menu{display:block;position:static;box-shadow:none;border:0;padding:0 0 6px 12px;min-width:0}.nav.open .dd-menu a{padding:8px 0}}
 """
 HEADER = between("<header>", "</header>", inclusive=True)
 HEADER = HEADER.replace('href="#top"', 'href="/"')
@@ -139,7 +139,7 @@ agent_ld = {"@context": "https://schema.org", "@type": "RealEstateAgent", "name"
 SAMEAS = ["https://www.coldwellbankerhomes.com/sc/irmo/agent/gregg-johnson/aid_156986/",
           "https://www.coldwellbanker.com/sc/irmo/agents/gregg-johnson/aid-P00200000FSjwW0qx1X6Nfbtf97W4edQpuIJNPlI"]
 PERSON = {"@type": "Person", "@id": SITE + "/gregg-johnson#person", "name": "Gregg Johnson", "jobTitle": "REALTOR®",
-          "image": SITE + "/headshot.jpg", "url": SITE + "/gregg-johnson", "telephone": "+1-803-730-6633", "email": "gregg.johnson@cbrealty.com",
+          "image": SITE + "/headshot-pro.jpg", "url": SITE + "/gregg-johnson", "telephone": "+1-803-730-6633", "email": "gregg.johnson@cbrealty.com",
           "worksFor": {"@type": "RealEstateAgent", "name": "Coldwell Banker Realty, Irmo & Lake Murray office"},
           "homeLocation": {"@type": "Place", "name": "Irmo, South Carolina"}, "sameAs": SAMEAS}
 agent_ld = {"@context": "https://schema.org", "@graph": [
@@ -370,7 +370,7 @@ body = f"""{EXTRA_CSS}<main>{abt}
 </main>"""
 urls.append(page("gregg-johnson", "About Gregg Johnson, REALTOR® in Irmo, SC | Coldwell Banker Realty",
     "Gregg Johnson is a REALTOR® with Coldwell Banker Realty in Irmo, SC: born and raised in Irmo, 23+ years of experience and over $100 million in career sales.",
-    body, image="/headshot.jpg", ld={"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": PERSON}))
+    body, image="/headshot-pro.jpg", ld={"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": PERSON}))
 
 # ---------- lender ----------
 KK = {"name":"Kevin Kuper","title":"VP of Mortgage Lending","co":"OriginPoint","nmls":"756797","email":"Kevin.Kuper@originpoint.com",
