@@ -31,9 +31,9 @@ def between(a, b, s=src, inclusive=False):
 
 CSS = between("<style>", "</style>") + """
 .callbar{display:none}
-@media(max-width:760px){.callbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--navy);border-top:2px solid var(--gold);padding-bottom:env(safe-area-inset-bottom)}.callbar a{color:#fff;text-decoration:none;text-align:center;padding:13px 4px;font:600 15px Jost,sans-serif}.callbar a+a{border-left:1px solid rgba(255,255,255,.18)}body{padding-bottom:52px}}
+@media(max-width:760px){.callbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--navy);border-top:2px solid var(--gold);padding-bottom:env(safe-area-inset-bottom)}.callbar a{color:#fff;text-decoration:none;text-align:center;padding:13px 4px;font:600 15px Inter,sans-serif}.callbar a+a{border-left:1px solid rgba(255,255,255,.18)}body{padding-bottom:52px}}
 
-.menu-btn{display:none;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:inherit;font:500 15px Jost,sans-serif;border-radius:2px;cursor:pointer}
+.menu-btn{display:none;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:inherit;font:500 15px Inter,sans-serif;border-radius:2px;cursor:pointer}
 @media(max-width:760px){.menu-btn{display:inline-flex;align-items:center}.nav .btn{display:none}.nav.open .links{display:flex;flex-direction:column;gap:0;width:100%;order:3;border-top:1px solid var(--line);padding-top:6px}.nav.open .links>a,.nav.open .dd-btn{padding:12px 0}.nav.open .dd{display:block}.nav.open .dd-menu{display:block;position:static;box-shadow:none;border:0;padding:0 0 6px 12px;min-width:0}.nav.open .dd-menu a{padding:8px 0}}
 """
 HEADER = between("<header>", "</header>", inclusive=True)
@@ -75,7 +75,7 @@ def page(path, title, desc, body, image="/header.jpg", script="", ld=None):
 <link rel="icon" href="/headshot.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>{CSS}</style>
 {ldj}
 </head>
@@ -208,7 +208,7 @@ upd = datetime.date.fromisoformat(EV["updated"]).strftime("%B %-d, %Y")
 EXTRA_CSS = """<style>
 .evlist{list-style:none;padding:0;margin:26px 0 0;border-top:1px solid var(--line)}
 .ev{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:22px;padding:20px 0;border-bottom:1px solid var(--line)}
-.ev-when{font:500 18px/1.3 "Bodoni Moda",Georgia,serif;color:var(--goldInk)}
+.ev-when{font:500 18px/1.3 "Playfair Display",Georgia,serif;color:var(--goldInk)}
 .ev h3{margin-bottom:4px}.ev p{margin:4px 0}.ev-where{color:var(--mute);font-size:15px}
 .ev a{font-weight:500;font-size:15px}
 .favs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px;margin-top:26px}
@@ -216,8 +216,8 @@ EXTRA_CSS = """<style>
 .fav small{color:var(--goldInk);font-weight:500}.fav p{margin:8px 0;font-size:15.5px}.fav a{font-size:15px;font-weight:500}
 .wx-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:14px}
 .wx-day{background:var(--panel);border:1px solid var(--line);padding:12px;text-align:center}
-.wx-day b{display:block;font-size:14px}.wx-day span{display:block;font:500 22px "Bodoni Moda",Georgia,serif;margin:4px 0}.wx-day small{color:var(--mute);font-size:13px;line-height:1.3;display:block}
-.wx-now{display:flex;gap:22px;align-items:baseline;flex-wrap:wrap}.wx-now .t{font:500 64px/1 "Bodoni Moda",Georgia,serif}
+.wx-day b{display:block;font-size:14px}.wx-day span{display:block;font:500 22px "Playfair Display",Georgia,serif;margin:4px 0}.wx-day small{color:var(--mute);font-size:13px;line-height:1.3;display:block}
+.wx-now{display:flex;gap:22px;align-items:baseline;flex-wrap:wrap}.wx-now .t{font:500 64px/1 "Playfair Display",Georgia,serif}
 .wx-alert{background:light-dark(#fdecea,#3a1418);border-left:4px solid #b3261e;padding:14px 16px;margin:14px 0}
 .lake{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start}
 @media(max-width:700px){.ev{grid-template-columns:minmax(0,1fr);gap:4px}.lake{grid-template-columns:minmax(0,1fr)}}
@@ -303,7 +303,7 @@ CALC_CSS = """<style>
 .calc .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .calc input[type=range]{padding:0;border:0;background:none;accent-color:var(--gold)}
 .res{background:var(--navy);color:#fff;padding:clamp(22px,3vw,34px);position:sticky;top:96px}
-.res .big{font:500 clamp(42px,6vw,60px)/1.05 "Bodoni Moda",Georgia,serif;margin:6px 0 2px;color:#fff}
+.res .big{font:500 clamp(42px,6vw,60px)/1.05 "Playfair Display",Georgia,serif;margin:6px 0 2px;color:#fff}
 .res table{width:100%;border-collapse:collapse;margin:18px 0}.res td{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.18)}.res td:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .res .bar{display:flex;height:12px;margin-top:14px;overflow:hidden}.res .bar span{display:block}
 .res small{color:rgba(255,255,255,.75);display:block;line-height:1.45}
@@ -354,7 +354,7 @@ urls.append(page("mortgage-calculator", "Mortgage Calculator with SC Taxes & Ins
     body, script=CALC_JS))
 
 # ---------- about Gregg ----------
-abt = between('<section class="band" id="about">', '</section>', inclusive=True)
+abt = open(os.path.join(here, "old_about.html"), encoding="utf-8").read()
 abt = abt.replace('id="about"', '').replace('<h2>About Gregg Johnson</h2>', '<h1>Gregg Johnson, REALTOR®</h1><p style="color:var(--goldInk);font-weight:500;margin-top:-6px">Coldwell Banker Realty · Irmo &amp; Lake Murray office · SC license #42199</p>')
 abt = abt.replace('src="headshot.jpg"', 'src="/headshot.jpg"').replace('href="#contact"', 'href="/#contact"')
 abt = re.sub(r'<div class="quote">.*?</div>', '', abt, flags=re.S).replace('<a class="btn ghost" href="/gregg-johnson">More about Gregg</a>', '')
@@ -380,7 +380,7 @@ KK = {"name":"Kevin Kuper","title":"VP of Mortgage Lending","co":"OriginPoint","
       "refi":"https://apply.originpoint.com/?loan-purpose=refinance&emp-id=1001818"}
 LCSS = """<style>.lend{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start;margin-top:26px}
 .lcard{background:var(--navy);color:#fff;padding:clamp(22px,3vw,34px)}.lcard h2{color:#fff;margin:14px 0 2px}.lcard p{margin:4px 0;color:#d7dcea}.lcard a.t{color:#fff}
-.kmono{width:72px;height:72px;border:2px solid var(--gold);display:grid;place-items:center;font:500 28px "Bodoni Moda",Georgia,serif;color:var(--gold)}
+.kmono{width:72px;height:72px;border:2px solid var(--gold);display:grid;place-items:center;font:500 28px "Playfair Display",Georgia,serif;color:var(--gold)}
 .ltypes{columns:2;gap:24px;padding-left:18px}.ltypes li{margin:6px 0;break-inside:avoid}
 .lsteps{counter-reset:s;list-style:none;padding:0}.lsteps li{counter-increment:s;padding:10px 0 10px 46px;position:relative;border-bottom:1px solid var(--line)}
 .lsteps li:before{content:counter(s);position:absolute;left:0;top:10px;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:600}

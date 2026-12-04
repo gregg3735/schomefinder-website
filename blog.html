@@ -16,7 +16,7 @@
 <link rel="icon" href="/headshot.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE elegant and local: the Gregg Johnson brand, navy and gold, lots of air
    IDEA a Lake Murray property brochure: the dam towers at sunset on the cover, fine gold rules inside
@@ -24,13 +24,13 @@
    COLOUR white ground, brand navy #14234a, gold #c4a052, lake blue #2f6fb5 for small details
    TYPE Bodoni Moda (matches the logo's serif) + Jost
    LAYOUT header photo full width; intro and home finder in one band below; phone: photo cropped on the logo, then intro */
-:root{color-scheme:light dark;--bg:light-dark(#f6f2ea,#0d1530);--ink:light-dark(#141a2b,#eef0f5);--mute:light-dark(#566078,#a8b0c4);--panel:light-dark(#ebe4d7,#152043);--line:light-dark(#d8cfbf,#26335c);--navy:#14234a;--gold:#c4a052;--goldInk:light-dark(#8a6a22,#d9b96a);--btn:light-dark(#14234a,#c4a052);--btnInk:light-dark(#ffffff,#0d1530)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--black:#101010;--charcoal:#1C1C1C;--ivory:#F7F5F0;--white:#FFFFFF;--slate:#666666;--bg:#F7F5F0;--ink:#101010;--mute:#5f5f5f;--panel:#FFFFFF;--line:#e3ddd1;--navy:#101010;--gold:#C6A568;--goldInk:#7a5f2c;--btn:#101010;--btnInk:#FFFFFF}
+
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 img,svg{max-width:100%}
-h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:500;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:500;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
 h1{font-size:clamp(34px,4.4vw,52px)}
 h2{font-size:clamp(32px,4vw,46px)}
 h3{font-size:22px;letter-spacing:-.01em}
@@ -40,7 +40,7 @@ a{color:inherit}
 .band{padding-block:clamp(44px,6vw,92px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .lede{color:var(--mute);max-width:62ch;margin-top:14px}
 .rule{display:block;width:72px;height:2px;background:var(--gold);margin:0 0 18px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:2px;font:500 15.5px Jost,sans-serif;text-decoration:none;border:1px solid var(--btn);background:var(--btn);color:var(--btnInk);cursor:pointer;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:2px;font:500 15.5px Inter,sans-serif;text-decoration:none;border:1px solid var(--btn);background:var(--btn);color:var(--btnInk);cursor:pointer;white-space:nowrap}
 .btn.ghost{background:transparent;color:inherit;border-color:currentColor}
 .btn:hover{filter:brightness(1.12)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
@@ -49,8 +49,8 @@ a{color:inherit}
 header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
-.mono{width:42px;height:42px;flex:none;display:grid;place-items:center;background:var(--navy);color:#fff;border:2px solid var(--gold);border-radius:6px;font:600 20px "Bodoni Moda",Georgia,serif;letter-spacing:-.06em}
-.logo b{display:block;font:600 20px/1.1 "Bodoni Moda",Georgia,serif}
+.mono{width:42px;height:42px;flex:none;display:grid;place-items:center;background:var(--navy);color:#fff;border:2px solid var(--gold);border-radius:6px;font:600 20px "Playfair Display",Georgia,serif;letter-spacing:-.06em}
+.logo b{display:block;font:600 20px/1.1 "Playfair Display",Georgia,serif}
 .logo small{display:block;font-size:12.5px;color:var(--mute)}
 .links{display:flex;gap:20px;flex-wrap:wrap}
 .links a{text-decoration:none;font-size:15px;padding:10px 0}
@@ -71,19 +71,19 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .sample{font-size:13px;color:var(--mute);margin-top:12px}
 .stats{display:flex;flex-wrap:wrap;gap:clamp(18px,4vw,44px);margin:30px 0 0;padding-top:22px;border-top:1px solid var(--line)}
-.stats dt{font:500 clamp(30px,4vw,40px)/1 "Bodoni Moda",Georgia,serif;color:var(--navy)}
+.stats dt{font:500 clamp(30px,4vw,40px)/1 "Playfair Display",Georgia,serif;color:var(--navy)}
 .stats dd{margin:6px 0 0;font-size:14px;color:var(--mute);letter-spacing:.04em;text-transform:uppercase}
 /* forms */
 label{display:block;font-size:14.5px;font-weight:500;margin-bottom:6px}
-input,select,textarea{width:100%;min-height:46px;padding:10px 12px;font:16px Jost,sans-serif;color:var(--ink);background:light-dark(#fffdf9,#0d1530);border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:2px}
+input,select,textarea{width:100%;min-height:46px;padding:10px 12px;font:16px Inter,sans-serif;color:var(--ink);background:#fff;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:2px}
 textarea{min-height:110px;resize:vertical}
-.err{color:light-dark(#a3122a,#ff8fa1);font-size:14px;min-height:1.2em;margin-top:4px}
+.err{color:#a3122a;font-size:14px;min-height:1.2em;margin-top:4px}
 .done{display:none;padding:16px;border:1px solid var(--gold);margin-top:16px}
 .done.on{display:block}
 /* listings carousel */
 .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
 .tabs{display:flex;gap:4px;flex-wrap:wrap;border:1px solid var(--line);border-radius:2px;padding:4px}
-.tabs button{min-height:40px;padding:0 16px;border:0;background:none;color:inherit;font:500 15px Jost,sans-serif;cursor:pointer;border-radius:2px}
+.tabs button{min-height:40px;padding:0 16px;border:0;background:none;color:inherit;font:500 15px Inter,sans-serif;cursor:pointer;border-radius:2px}
 .tabs button[aria-pressed=true]{background:var(--navy);color:#fff}
 .track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin}
 .card{flex:0 0 min(340px,82%);scroll-snap-align:start;background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit;cursor:pointer}
@@ -93,7 +93,7 @@ textarea{min-height:110px;resize:vertical}
 .tag{position:absolute;left:12px;top:12px;background:#fff;color:#141a2b;font-size:13px;font-weight:500;padding:4px 10px}
 .tag.Pending{background:var(--gold)}
 .tag.Sold{background:var(--navy);color:#fff}
-.price{font:500 26px "Bodoni Moda",Georgia,serif;margin:14px 0 2px;white-space:nowrap}
+.price{font:500 26px "Playfair Display",Georgia,serif;margin:14px 0 2px;white-space:nowrap}
 .addr{font-weight:500}
 .facts{color:var(--mute);font-size:15px;display:flex;gap:14px;flex-wrap:wrap}
 .facts span{white-space:nowrap}
@@ -115,7 +115,7 @@ textarea{min-height:110px;resize:vertical}
 .val{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:start}
 .steps{list-style:none;padding:0;margin:24px 0 0;border-top:1px solid var(--line)}
 .steps li{padding:15px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:44px 1fr}
-.steps b{font:500 24px "Bodoni Moda",Georgia,serif;color:var(--goldInk)}
+.steps b{font:500 24px "Playfair Display",Georgia,serif;color:var(--goldInk)}
 form.box{background:var(--panel);padding:clamp(20px,3vw,34px);border:1px solid var(--line)}
 .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .full{grid-column:1/-1}
@@ -126,7 +126,7 @@ details{border-bottom:1px solid var(--line);background:var(--bg)}
 details:first-of-type{border-top:1px solid var(--line)}
 summary{cursor:pointer;list-style:none;padding:18px 48px 18px 20px;font-weight:500;font-size:17px;position:relative}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:20px;top:14px;font:400 24px Jost,sans-serif;color:var(--goldInk)}
+summary::after{content:"+";position:absolute;right:20px;top:14px;font:400 24px Inter,sans-serif;color:var(--goldInk)}
 details[open] summary::after{content:"–"}
 details div{padding:0 20px 18px;color:var(--mute)}
 details div p:last-child{margin:0}
@@ -138,7 +138,7 @@ details div p:last-child{margin:0}
 .portrait svg{width:100%;height:100%;display:block}
 .portrait span{position:absolute;left:16px;bottom:14px;color:#d5daea;font-size:13px}
 .quote{margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
-.quote p{font:500 21px/1.35 "Bodoni Moda",Georgia,serif;color:var(--mute)}
+.quote p{font:500 21px/1.35 "Playfair Display",Georgia,serif;color:var(--mute)}
 /* contact */
 .contact{background:var(--navy);color:#fff}
 .contact .lede{color:#c6cde0}
@@ -150,7 +150,7 @@ details div p:last-child{margin:0}
 .dl div{border-top:1px solid rgba(196,160,82,.45);padding-top:12px}
 .dl small{display:block;color:#c6cde0;font-size:13.5px}
 .dl a{font-size:19px;text-decoration:none}
-footer{background:#0b1430;color:#b9c0d4;font-size:14px}
+footer{background:var(--black);color:#c9c4b8;border-top:1px solid rgba(198,165,104,.35);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 footer p{margin:0 0 6px}
 
@@ -158,7 +158,7 @@ footer p{margin:0 0 6px}
 .acard:hover{border-color:var(--gold)}
 .acard img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
 .acard-b{display:grid;gap:6px;padding:16px 18px 18px;align-content:start}
-.acard-b b{font:500 22px/1.1 "Bodoni Moda",Georgia,serif}
+.acard-b b{font:500 22px/1.1 "Playfair Display",Georgia,serif}
 .acard-b span{color:#d5daea;font-size:15px}
 .acard-b small{color:var(--gold);font-size:13.5px}
 .acard-b em{font-style:normal;font-weight:500;margin-top:4px}
@@ -187,7 +187,7 @@ footer p{margin:0 0 6px}
 .pcard{display:grid;gap:8px;align-content:start;padding:22px;border:1px solid var(--line);border-top:3px solid var(--gold);text-decoration:none;background:var(--bg)}
 .pcard:hover{border-color:var(--gold)}
 .pcard small{color:var(--goldInk);font-weight:500;font-size:13.5px}
-.pcard b{font:500 22px/1.2 "Bodoni Moda",Georgia,serif}
+.pcard b{font:500 22px/1.2 "Playfair Display",Georgia,serif}
 .pcard span{color:var(--mute);font-size:15.5px}
 .post{max-width:720px;margin:0 auto}
 .post h1{font-size:clamp(32px,4.4vw,48px);margin:10px 0 12px}
@@ -209,10 +209,91 @@ dialog::backdrop{background:rgba(8,14,34,.65)}
 @media(max-width:760px){.links{display:none}.cover{aspect-ratio:auto;height:230px;object-position:72% 50%}.dlg{grid-template-columns:minmax(0,1fr)}.dlg .thumb{min-height:220px}.fields,.fgrid{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.thumb svg{transition:none}}
 
-.callbar{display:none}
-@media(max-width:760px){.callbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--navy);border-top:2px solid var(--gold);padding-bottom:env(safe-area-inset-bottom)}.callbar a{color:#fff;text-decoration:none;text-align:center;padding:13px 4px;font:600 15px Jost,sans-serif}.callbar a+a{border-left:1px solid rgba(255,255,255,.18)}body{padding-bottom:52px}}
+/* ===== Black & champagne-gold redesign ===== */
+body{font-size:16px}
+h1,h2,h3{letter-spacing:-.01em;font-weight:500}
+.btn{border-radius:0;letter-spacing:.02em}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--black)}
+.btn.goldline{background:transparent;border-color:var(--gold);color:var(--gold)}
+.btn.gold:hover,.btn.goldline:hover{filter:none;background:#d4b67e;border-color:#d4b67e;color:var(--black)}
+header{background:var(--black);border-bottom:1px solid rgba(198,165,104,.35);backdrop-filter:none}
+header .logo{color:#fff}
+header .mono,.fbrand .mono{background:transparent;color:var(--gold);border:1.5px solid var(--gold);border-radius:0;font:500 21px "Playfair Display",Georgia,serif;letter-spacing:-.04em}
+header .logo b{color:#fff;font-weight:500}
+header .logo small{color:var(--gold);letter-spacing:.06em;font-size:11.5px;text-transform:uppercase}
+header .links a{color:#f1ede4}
+header .links a:hover{color:var(--gold)}
+header .nav>.btn{background:var(--gold);border-color:var(--gold);color:var(--black)}
+header .dd-menu{background:var(--charcoal);border-color:#333}
+header .dd-menu a{color:#f1ede4}
+header .dd-menu a:hover,header .dd-menu a:focus{background:#2a2a2a;color:var(--gold)}
+header .menu-btn{background:transparent;color:#fff;border-color:rgba(198,165,104,.6)}
+@media(max-width:760px){header .nav.open .links{border-top-color:#333}}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--black);color:#fff}
+.hero-img{position:relative;min-height:clamp(320px,40vw,560px)}
+.hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 55%}
+.hero-img:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,16,16,0) 55%,rgba(16,16,16,.55) 85%,var(--black))}
+.hero-t{display:flex;flex-direction:column;justify-content:center;padding:clamp(32px,5vw,72px) max(5vw,20px) clamp(32px,5vw,72px) clamp(20px,3vw,48px)}
+.hero-t h1{color:#fff;font-size:clamp(36px,4.6vw,62px);line-height:1.05}
+.hero-sub{color:#e9e4d8;font-size:clamp(17px,1.5vw,20px);margin:18px 0 10px;max-width:34ch}
+.hero-xp{color:var(--gold);font-size:13.5px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 28px}
+.hero-xp span{margin:0 8px;opacity:.6}
+/* search */
+.searchband{background:var(--white);border-bottom:1px solid var(--line);padding-block:clamp(26px,3vw,40px)}
+.finder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px 40px;align-items:end;background:none;border:0;padding:0}
+.fh{font-size:clamp(26px,2.6vw,34px)}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
+/* meet */
+.meet{background:var(--black);color:#fff}
+.meet-g{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(30px,5vw,80px);align-items:center}
+.meet-photo{border:1px solid rgba(198,165,104,.55);padding:12px;max-width:360px;justify-self:center;width:100%}
+.meet-photo img{display:block;width:100%;height:auto}
+.eyebrow{color:var(--gold);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px}
+.meet h2{color:#fff}
+.meet .lede{color:#e9e4d8}
+.meet p{color:#cfc9bd}
+.sig{margin:6px 0 4px;height:64px;max-width:280px;display:grid;place-items:center;border:1px dashed rgba(198,165,104,.6);color:rgba(198,165,104,.8);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+.meet .stats{border-top-color:rgba(198,165,104,.35)}
+.meet .stats dt{color:var(--gold)}
+.meet .stats dd{color:#cfc9bd}
+.cbtns{margin-top:28px}
+/* areas */
+.areas{background:var(--charcoal)}
+.areas .lede{color:#cfc9bd}
+.acard{background:#151515;border-color:rgba(198,165,104,.25)}
+.acard img{filter:brightness(.88);transition:filter .3s}
+.acard:hover img{filter:brightness(1)}
+.acard-b span{color:#cfc9bd}
+.acard-b em{color:var(--gold)}
+/* valuation */
+#valuation{background:var(--ivory)}
+form.box{background:var(--white);border-top:3px solid var(--gold)}
+form.box .btn{background:var(--black);border-color:var(--black)}
+.steps b{color:var(--goldInk)}
+/* contact & footer */
+.contact{background:var(--charcoal)}
+.contact .lede,.dl small{color:#cfc9bd}
+.contact .btn{color:var(--black)}
+footer .wrap{align-items:flex-start}
+footer a{color:#f1ede4;text-decoration:none}
+footer a:hover{color:var(--gold)}
+.fbrand{display:flex;gap:16px;align-items:flex-start}
+.fbrand .mono{width:52px;height:52px;display:grid;place-items:center;flex:none}
+.fname{font:500 22px "Playfair Display",Georgia,serif;color:#fff}
+.fname span{color:var(--gold);font:500 13px Inter,sans-serif;letter-spacing:.1em}
+.fcontact a{color:var(--gold)}
+.faq{background:var(--white)}
+details{background:var(--ivory)}
+.rule{background:var(--gold)}
+@media(max-width:900px){.hero,.meet-g,.finder{grid-template-columns:minmax(0,1fr)}.hero-img{min-height:240px;aspect-ratio:16/10}.hero-img:after{background:linear-gradient(180deg,rgba(16,16,16,0) 60%,var(--black))}.hero-t{padding:28px 20px 40px}}
+@media(max-width:560px){.frow{grid-template-columns:minmax(0,1fr)}.cbtns .btn{flex:1 1 calc(50% - 6px);padding:0 10px}.cbtns .btn:last-child{flex-basis:100%}.hero .row .btn{flex:1 1 100%}.meet-photo{max-width:230px}header .logo small{font-size:9.5px;letter-spacing:.03em}header .logo b{font-size:18px}header .mono{width:36px;height:36px;font-size:18px}header .logo{gap:9px}header .menu-btn{padding:0 10px}}
+.hero-xp{letter-spacing:.08em}
 
-.menu-btn{display:none;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:inherit;font:500 15px Jost,sans-serif;border-radius:2px;cursor:pointer}
+.callbar{display:none}
+@media(max-width:760px){.callbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--navy);border-top:2px solid var(--gold);padding-bottom:env(safe-area-inset-bottom)}.callbar a{color:#fff;text-decoration:none;text-align:center;padding:13px 4px;font:600 15px Inter,sans-serif}.callbar a+a{border-left:1px solid rgba(255,255,255,.18)}body{padding-bottom:52px}}
+
+.menu-btn{display:none;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:inherit;font:500 15px Inter,sans-serif;border-radius:2px;cursor:pointer}
 @media(max-width:760px){.menu-btn{display:inline-flex;align-items:center}.nav .btn{display:none}.nav.open .links{display:flex;flex-direction:column;gap:0;width:100%;order:3;border-top:1px solid var(--line);padding-top:6px}.nav.open .links>a,.nav.open .dd-btn{padding:12px 0}.nav.open .dd{display:block}.nav.open .dd-menu{display:block;position:static;box-shadow:none;border:0;padding:0 0 6px 12px;min-width:0}.nav.open .dd-menu a{padding:8px 0}}
 </style>
 
@@ -220,7 +301,7 @@ dialog::backdrop{background:rgba(8,14,34,.65)}
 <body>
 <header>
   <nav class="nav" aria-label="Main">
-    <a class="logo" href="/"><span class="mono" aria-hidden="true">GJ</span><span><b>Gregg Johnson</b><small>Real Estate · Coldwell Banker Realty</small></span></a>
+    <a class="logo" href="/" aria-label="Gregg Johnson, REALTOR®, Coldwell Banker Realty"><span class="mono" aria-hidden="true">GJ</span><span class="lt"><b>Gregg Johnson</b><small>REALTOR® · Coldwell Banker Realty</small></span></a>
     <div class="links" id="navLinks">
       <a href="/#listings">Listings</a><div class="dd"><a href="/#areas" class="dd-btn" aria-haspopup="true">Areas <span aria-hidden="true">▾</span></a><div class="dd-menu" id="ddmenu" role="menu"><a role="menuitem" href="/lexington">Lexington</a><a role="menuitem" href="/irmo">Irmo</a><a role="menuitem" href="/chapin">Chapin</a><a role="menuitem" href="/lake-murray">Lake Murray</a><a role="menuitem" href="/west-columbia">West Columbia</a><a role="menuitem" href="/cayce">Cayce</a><a role="menuitem" href="/downtown-columbia">Downtown Columbia</a><a role="menuitem" href="/blythewood">Blythewood</a><a role="menuitem" href="/northeast-columbia">Northeast Columbia</a><a role="menuitem" href="/elgin">Elgin</a><a role="menuitem" class="all" href="/#areas">All areas</a></div></div><a href="/#valuation">Home value</a><a href="/#faq">Q&amp;A</a><a href="/things-to-do">Things to do</a><a href="/where-to-eat">Where to eat</a><a href="/blog">Blog</a><a href="/gregg-johnson">About</a><a href="/#contact">Contact</a>
     </div>
@@ -230,7 +311,8 @@ dialog::backdrop{background:rgba(8,14,34,.65)}
 <main><section class="band"><div class="wrap"><a href="/" class="back" style="color:inherit">← Home</a><span class="rule" style="margin-top:12px"></span><h1>Real estate tips and trends</h1><p class="lede">A new post every week on buying, selling and living in Columbia, Lexington and around Lake Murray.</p><div class="pgrid" style="margin-top:30px"><a class="pcard" href="/blog-legal-residence-tax-break"><small>Buying · December 3, 2026</small><b>South Carolina&#x27;s 4% legal residence rate: the tax break every new homeowner should claim</b><span>If you just bought a home you live in, one form with the county can noticeably cut your property tax bill. Here&#x27;s what it is and how to apply.</span></a><a class="pcard" href="/blog-buying-on-lake-murray"><small>Lake Murray · December 3, 2026</small><b>Buying on Lake Murray: 7 questions to ask before you fall in love with the view</b><span>Lake homes come with questions that inland homes don&#x27;t. Here&#x27;s my checklist from years of helping buyers on the water.</span></a><a class="pcard" href="/blog-selling-in-winter"><small>Selling · December 3, 2026</small><b>Thinking of selling this winter? Why the colder months can work in your favor</b><span>Spring gets the attention, but listing between Thanksgiving and February has real advantages in the Midlands. Here&#x27;s how to make the most of it.</span></a></div></div></section></main>
 <footer class="band">
   <div class="wrap">
-    <div><p><strong style="color:#fff">Gregg Johnson Real Estate</strong> · Coldwell Banker Realty, Irmo &amp; Lake Murray office, 7464 Woodrow St, Irmo, SC 29063</p><p>Gregg Johnson, REALTOR® · SC license #42199 · (803) 730-6633 · gregg.johnson@cbrealty.com · Equal Housing Opportunity</p></div>
+    <div class="fbrand"><span class="mono" aria-hidden="true">GJ</span><div><p class="fname">Gregg Johnson <span>| REALTOR®</span></p><p>Coldwell Banker Realty · Irmo &amp; Lake Murray office</p><p>7464 Woodrow Street, Irmo, SC 29063</p><p>SC license #42199 · Equal Housing Opportunity</p></div></div>
+    <div class="fcontact"><p>Cell: <a href="tel:+18037306633">803-730-6633</a></p><p>Office: <a href="tel:+18037322200">803-732-2200</a></p><p>Email: <a href="mailto:gregg.johnson@cbrealty.com">Gregg.Johnson@cbrealty.com</a></p><p><a href="https://schomefinder.com/">SCHomeFinder.com</a></p></div>
     <div><p><a href="/gregg-johnson" style="color:#fff">About Gregg Johnson</a> · <a href="/things-to-do" style="color:#fff">Things to do</a> · <a href="/where-to-eat" style="color:#fff">Where to eat</a> · <a href="/mortgage-calculator" style="color:#fff">Mortgage calculator</a> · <a href="/lender" style="color:#fff">Speak with a lender</a> · <a href="/weather" style="color:#fff">Weather &amp; lake level</a> · <a href="/blog" style="color:#fff">Blog</a></p><p>Listing information is deemed reliable but not guaranteed.</p><p>© 2026 Gregg Johnson. All rights reserved.</p></div>
   </div>
 </footer>
