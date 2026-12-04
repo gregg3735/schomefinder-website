@@ -1,0 +1,56 @@
+{
+  "name": "MLS listings sync",
+  "on": {
+    "workflow_dispatch": {
+      "inputs": {
+        "mode": {
+          "description": "metadata or sync",
+          "required": true,
+          "default": "metadata"
+        }
+      }
+    },
+    "schedule": [
+      {
+        "cron": "17 */6 * * *"
+      }
+    ]
+  },
+  "permissions": {
+    "contents": "write"
+  },
+  "concurrency": {
+    "group": "mls-sync",
+    "cancel-in-progress": false
+  },
+  "jobs": {
+    "sync": {
+      "runs-on": "ubuntu-latest",
+      "timeout-minutes": 40,
+      "steps": [
+        {
+          "uses": "actions/checkout@v4"
+        },
+        {
+          "uses": "actions/setup-python@v5",
+          "with": {
+            "python-version": "3.12"
+          }
+        },
+        {
+          "name": "Pull data from CMLS RETS",
+          "run": "python rets_sync.py \"${{ github.event.inputs.mode || 'sync' }}\"",
+          "env": {
+            "RETS_URL": "https://columbiasc-rets.paragonrels.com/rets/fnisrets.aspx/COLUMBIA/login?rets-version=rets/1.8",
+            "RETS_USERNAME": "gjohnson_idx",
+            "RETS_PASSWORD": "${{ secrets.RETS_PASSWORD }}"
+          }
+        },
+        {
+          "name": "Save results",
+          "run": "git config user.name 'mls-sync-bot'\ngit config user.email 'actions@users.noreply.github.com'\nfor f in rets-metadata.txt listings.json; do [ -f \"$f\" ] && git add \"$f\"; done\nif git diff --cached --quiet; then echo 'No changes'; else git commit -m 'Update MLS data' && git push; fi"
+        }
+      ]
+    }
+  }
+}
