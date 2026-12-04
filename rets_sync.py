@@ -21,7 +21,8 @@ RETS_VERSION = "RETS/1.8"
 class Rets:
     def __init__(self, url, user, pw):
         self.login_url = url
-        self.auth = "Basic " + base64.b64encode(f"{user}:{pw}".encode()).decode()
+        self.user, self.pw_len = user, len(pw)
+        self.auth = "Basic " + base64.b64encode(f"{user}:{pw}".encode("utf-8")).decode()
         self.jar = http.cookiejar.CookieJar()
         self.opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(self.jar))
         self.caps = {}
@@ -37,8 +38,12 @@ class Rets:
                 with self.opener.open(req, timeout=timeout) as r:
                     return r.read(), dict(r.headers)
             except urllib.error.HTTPError as e:
-                body = e.read()[:500]
-                raise SystemExit(f"HTTP {e.code} from {url.split('?')[0]}: {body!r}")
+                body = e.read()[:300]
+                auth = e.headers.get_all("WWW-Authenticate") if e.headers else None
+                raise SystemExit(f"HTTP {e.code} from {url.split('?')[0]}\n"
+                                 f"  Server accepts: {auth}\n"
+                                 f"  Sent: Basic auth for user {self.user!r} (password length {self.pw_len})\n"
+                                 f"  Body: {body!r}")
             except Exception as e:  # network hiccup
                 if attempt == 3:
                     raise
